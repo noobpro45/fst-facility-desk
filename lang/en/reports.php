@@ -148,7 +148,7 @@ return [
         'form_title' => 'Rate Handling Quality',
         'form_hint' => 'This report is resolved. Share your satisfaction score and optional feedback.',
         'score_label' => 'Satisfaction Score (1–5)',
-        'star_label' => 'Rate :count stars',
+        'star_label' => '{1} Rate :count star|[2,*] Rate :count stars',
         'feedback_label' => 'Short Review (Optional)',
         'feedback_placeholder' => 'Share your feedback on response speed and repair quality...',
         'submit' => 'Submit Rating',

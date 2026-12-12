@@ -14,9 +14,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans antialiased">
-    <div class="min-h-screen lg:grid lg:grid-cols-12">
+    <div class="min-h-screen flex flex-col lg:grid lg:grid-cols-12">
         {{-- Left institutional column --}}
-        <aside class="lg:col-span-5 bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8F0] px-6 py-8 sm:px-10 lg:px-12 lg:py-12 flex flex-col justify-between">
+        <aside class="order-2 lg:order-none lg:col-span-5 bg-white border-b lg:border-b-0 lg:border-r border-[#E2E8F0] px-6 py-8 sm:px-10 lg:px-12 lg:py-12 flex flex-col justify-between">
             <div>
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg bg-[#047857] text-white flex items-center justify-center shrink-0">
@@ -64,7 +64,7 @@
         </aside>
 
         {{-- Right workspace form column --}}
-        <div class="lg:col-span-7 flex flex-col">
+        <div class="order-1 lg:order-none lg:col-span-7 flex flex-col">
             <header class="px-6 py-4 sm:px-10 flex items-center justify-end">
                 <x-language-switcher />
             </header>

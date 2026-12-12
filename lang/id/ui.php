@@ -30,6 +30,9 @@ return [
     'active_badge' => 'Aktif',
     'inactive_badge' => 'Nonaktif',
     'optional' => 'Opsional',
+    'sidebar_label' => 'Navigasi samping',
+    'resolution_preview' => 'Pratinjau foto penyelesaian',
+    'close' => 'Tutup',
     'open_menu' => 'Buka navigasi',
     'close_menu' => 'Tutup navigasi',
 

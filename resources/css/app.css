@@ -27,3 +27,6 @@
         letter-spacing: -0.02em;
     }
 }
+
+/* Keep status pills and codes on one line inside tables; wrappers scroll horizontally on small screens. */
+td .font-mono, td .rounded-full, td [class*='rounded-full'] { white-space: nowrap; }

@@ -30,9 +30,17 @@ class ReportStatusController extends Controller
     {
         $this->authorize('claim', $report);
 
-        $report->update([
-            'assigned_to' => $request->user()->id,
-        ]);
+        // Atomic claim: prevents two officers from claiming the same ticket concurrently.
+        $claimed = Report::query()
+            ->whereKey($report->getKey())
+            ->whereNull('assigned_to')
+            ->update(['assigned_to' => $request->user()->id]);
+
+        if ($claimed === 0) {
+            return redirect()
+                ->route('reports.show', $report)
+                ->with('error', __('reports.validation.invalid_transition'));
+        }
 
         return redirect()
             ->route('reports.show', $report)

@@ -102,7 +102,7 @@
                                                 {{ $report->title }}
                                             </p>
                                             <p class="text-[11px] font-mono text-slate-400 mt-0.5">
-                                                {{ $report->created_at->format('d M Y, H:i') }}
+                                                {{ $report->created_at->translatedFormat('d M Y, H:i') }}
                                             </p>
                                         </div>
                                     </div>
@@ -142,6 +142,7 @@
                                         @can('update', $report)
                                             <a
                                                 href="{{ route('reports.edit', $report) }}"
+                                                aria-label="{{ __('reports.actions.edit') }}"
                                                 class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#E2E8F0] bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                                                 title="{{ __('reports.actions.edit') }}"
                                             >

@@ -69,7 +69,7 @@
                             {{ $report->title }}
                         </h2>
                         <p class="mt-1.5 text-xs font-mono text-slate-500">
-                            {{ __('reports.detail.created_at') }}: {{ $report->created_at->format('d M Y, H:i') }}
+                            {{ __('reports.detail.created_at') }}: {{ $report->created_at->translatedFormat('d M Y, H:i') }}
                         </p>
                     </div>
 
@@ -354,7 +354,7 @@
                                         class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border file:border-[#E2E8F0] file:text-xs file:font-medium file:bg-[#F8FAFC] file:text-slate-700 hover:file:bg-slate-100"
                                     >
                                     <template x-if="resolutionPreview">
-                                        <img :src="resolutionPreview" alt="Resolution preview" class="mt-2 w-full h-32 object-cover rounded-lg border border-[#E2E8F0]">
+                                        <img :src="resolutionPreview" alt="{{ __('ui.resolution_preview') }}" class="mt-2 w-full h-32 object-cover rounded-lg border border-[#E2E8F0]">
                                     </template>
                                     @error('resolution_photo')
                                         <p class="mt-1 text-xs text-rose-600">{{ $message }}</p>
@@ -396,7 +396,7 @@
                     type="button"
                     @click="lightboxSrc = null"
                     class="absolute top-3 right-3 p-1.5 rounded-lg bg-white/90 border border-[#E2E8F0] text-slate-700 hover:text-slate-900"
-                    aria-label="Close"
+                    aria-label="{{ __('ui.close') }}"
                 >
                     <x-icon name="x" class="w-4 h-4" />
                 </button>

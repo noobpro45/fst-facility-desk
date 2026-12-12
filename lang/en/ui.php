@@ -30,6 +30,9 @@ return [
     'active_badge' => 'Active',
     'inactive_badge' => 'Inactive',
     'optional' => 'Optional',
+    'sidebar_label' => 'Sidebar navigation',
+    'resolution_preview' => 'Resolution photo preview',
+    'close' => 'Close',
     'open_menu' => 'Open navigation',
     'close_menu' => 'Close navigation',
 

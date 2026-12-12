@@ -46,10 +46,10 @@ return [
         'title_operational' => 'Your Task Handling Quality',
         'title_personal' => 'Your Service Ratings',
         'out_of' => 'out of 5.0',
-        'based_on' => 'Based on :count reporter reviews',
+        'based_on' => ':count reporter review|:count reporter reviews',
         'empty' => 'No service ratings recorded in this scope yet.',
         'latest_feedback' => 'Latest review',
-        'awaiting_rating_notice' => ':count resolved reports are awaiting your rating.',
+        'awaiting_rating_notice' => '{1} :count resolved report is awaiting your rating.|[2,*] :count resolved reports are awaiting your rating.',
         'unassigned_notice' => ':count pending reports await officer assignment.',
     ],
 

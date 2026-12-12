@@ -83,7 +83,7 @@ return [
 
     'users' => [
         'title' => 'User Management',
-        'subtitle' => 'Manage Admin, Petugas technician, and Pelapor accounts and access status.',
+        'subtitle' => 'Manage Administrator, Facility Officer, and Campus Reporter accounts and access status.',
         'create_title' => 'Add New User',
         'edit_title' => 'Edit User Account',
         'add_button' => 'Add User',

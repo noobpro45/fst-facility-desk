@@ -23,6 +23,7 @@ return [
     'directory' => [
         'heading' => 'Direktori Titik Gedung & Ruangan',
         'active' => ':count laporan aktif',
+        'active_short' => 'aktif',
         'clear' => '0 aktif',
         'total_reports' => ':count riwayat laporan',
         'no_coordinates' => 'Koordinat belum diisi',

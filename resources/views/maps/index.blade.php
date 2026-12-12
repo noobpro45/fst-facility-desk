@@ -155,7 +155,7 @@
                                         <span class="font-mono text-xs font-semibold text-slate-900" x-text="loc.code"></span>
                                         <span class="text-[11px] text-slate-500" x-text="loc.floor"></span>
                                     </div>
-                                    <p class="mt-0.5 text-sm font-semibold text-slate-900 truncate" x-text="loc.room"></p>
+                                    <p class="mt-0.5 text-sm font-semibold text-slate-900 leading-snug" x-text="loc.room"></p>
                                     <p class="text-xs text-slate-500 truncate" x-text="loc.building"></p>
                                 </div>
 
@@ -166,6 +166,7 @@
                                     >
                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                                         <span x-text="loc.active_reports_count"></span>
+                                        <span>{{ __('maps.directory.active_short') }}</span>
                                     </span>
 
                                     <span

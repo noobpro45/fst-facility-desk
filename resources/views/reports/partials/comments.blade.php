@@ -44,7 +44,7 @@
                                     <x-role-badge :role="$comment->author->role" />
                                 </div>
                                 <p class="font-mono text-[11px] text-slate-400">
-                                    {{ $comment->created_at->format('d M Y, H:i') }}
+                                    {{ $comment->created_at->translatedFormat('d M Y, H:i') }}
                                 </p>
                             </div>
                         </div>

@@ -26,7 +26,7 @@
                     type="text"
                     required
                     value="{{ old('code', $location->code ?? '') }}"
-                    placeholder="FST-C-201"
+                    placeholder="PLT-201"
                     class="w-full px-3 py-2 text-sm font-mono uppercase rounded-lg border border-[#E2E8F0] focus:border-[#047857] focus:outline-none"
                 >
                 <p class="mt-1 text-[11px] text-slate-500">{{ __('master.locations.field_code_hint') }}</p>
@@ -45,7 +45,7 @@
                     type="text"
                     required
                     value="{{ old('building', $location->building ?? '') }}"
-                    placeholder="Gedung C Laboratorium Terpadu"
+                    placeholder="Gedung Pusat Laboratorium Terpadu (PLT)"
                     class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] focus:border-[#047857] focus:outline-none"
                 >
                 @error('building')
@@ -83,7 +83,7 @@
                     type="text"
                     required
                     value="{{ old('room', $location->room ?? '') }}"
-                    placeholder="Lab Komputasi 1"
+                    placeholder="Lab Komputasi & Pemrograman TI"
                     class="w-full px-3 py-2 text-sm rounded-lg border border-[#E2E8F0] focus:border-[#047857] focus:outline-none"
                 >
                 @error('room')

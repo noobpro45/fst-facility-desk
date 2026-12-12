@@ -56,7 +56,7 @@
                             @click="selectedRating = {{ $star }}"
                             @mouseenter="hoverRating = {{ $star }}"
                             @mouseleave="hoverRating = 0"
-                            aria-label="{{ __('reports.rating.star_label', ['count' => $star]) }}"
+                            aria-label="{{ trans_choice('reports.rating.star_label', $star, ['count' => $star]) }}"
                             class="p-1 rounded-md hover:bg-amber-50 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400/40"
                         >
                             <x-icon
@@ -68,7 +68,7 @@
                     @endfor
                     <span
                         x-show="selectedRating > 0"
-                        class="ml-2 font-mono text-xs font-semibold text-slate-700"
+                        class="ml-2 font-mono text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0"
                         x-text="selectedRating + ' / 5'"
                     ></span>
                 </div>

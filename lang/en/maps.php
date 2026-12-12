@@ -23,6 +23,7 @@ return [
     'directory' => [
         'heading' => 'Building & Room Spatial Directory',
         'active' => ':count active reports',
+        'active_short' => 'active',
         'clear' => '0 active',
         'total_reports' => ':count total reports',
         'no_coordinates' => 'Coordinates not set',

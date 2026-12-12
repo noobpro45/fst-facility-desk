@@ -180,7 +180,7 @@
                     </div>
 
                     <p class="mt-1 text-xs text-slate-500">
-                        {{ $ratingSummary['count'] > 0 ? __('dashboard.rating_card.based_on', ['count' => $ratingSummary['count']]) : __('dashboard.rating_card.empty') }}
+                        {{ $ratingSummary['count'] > 0 ? trans_choice('dashboard.rating_card.based_on', $ratingSummary['count'], ['count' => $ratingSummary['count']]) : __('dashboard.rating_card.empty') }}
                     </p>
 
                     {{-- Compact 5-to-1 Star Distribution Ledger --}}
@@ -206,7 +206,7 @@
                             href="{{ route('reports.history', ['status' => 'resolved']) }}"
                             class="flex items-center justify-between gap-2 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] px-3 py-2 text-xs font-medium text-[#065F46] hover:bg-emerald-100/70 transition-colors"
                         >
-                            <span>{{ __('dashboard.rating_card.awaiting_rating_notice', ['count' => $ratingSummary['awaiting_count']]) }}</span>
+                            <span>{{ trans_choice('dashboard.rating_card.awaiting_rating_notice', $ratingSummary['awaiting_count'], ['count' => $ratingSummary['awaiting_count']]) }}</span>
                             <x-icon name="star" class="w-3.5 h-3.5 shrink-0" />
                         </a>
                     @elseif ($user->hasRole('admin', 'petugas') && $kpis['unassigned_pending'] > 0)

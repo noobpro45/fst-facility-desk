@@ -31,8 +31,8 @@
     <div class="min-h-screen flex">
         {{-- Institutional sidebar --}}
         <aside
-            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-            class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transition-transform duration-150 ease-out lg:static lg:shrink-0"
+            :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full invisible lg:visible lg:translate-x-0'"
+            class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transition-transform duration-150 ease-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0"
         >
             <div>
                 {{-- Brand header --}}
@@ -58,7 +58,7 @@
                 </div>
 
                 {{-- Navigation --}}
-                <nav class="p-3 space-y-6" aria-label="Sidebar">
+                <nav class="p-3 space-y-6" aria-label="{{ __('ui.sidebar_label') }}">
                     <div>
                         <p class="px-3 mb-1.5 text-xs font-medium text-slate-500">{{ __('ui.nav_group_workspace') }}</p>
                         <ul class="space-y-0.5">
@@ -262,7 +262,7 @@
             </div>
 
             {{-- Sidebar bottom user card --}}
-            <div class="p-3 border-t border-[#E2E8F0]">
+            <div class="p-3 border-t border-[#E2E8F0] shrink-0">
                 <div class="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
                     <div class="flex items-center gap-2.5">
                         <div class="w-8 h-8 rounded-md bg-[#047857] text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">

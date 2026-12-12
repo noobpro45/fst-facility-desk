@@ -135,11 +135,14 @@ class ReportController extends Controller
 
         $report->load(['reporter', 'assignee', 'category', 'location', 'comments.author', 'rating.rater']);
 
-        $officers = User::query()
-            ->where('role', UserRole::Petugas->value)
-            ->where('is_active', true)
-            ->orderBy('name')
-            ->get();
+        // Only admins can assign officers, so skip the query for everyone else.
+        $officers = auth()->user()->isAdmin()
+            ? User::query()
+                ->where('role', UserRole::Petugas->value)
+                ->where('is_active', true)
+                ->orderBy('name')
+                ->get()
+            : collect();
 
         return view('reports.show', [
             'report' => $report,
