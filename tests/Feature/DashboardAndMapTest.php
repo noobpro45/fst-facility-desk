@@ -32,10 +32,10 @@ class DashboardAndMapTest extends TestCase
             'name_en' => 'Internet Network',
         ]);
         $location = Location::factory()->create([
-            'code' => 'FST-B-204',
-            'building' => 'Gedung B Kuliah Bersama',
-            'latitude' => -7.0501560,
-            'longitude' => 110.4412580,
+            'code' => 'FST-U-204',
+            'building' => 'Gedung Utama FST',
+            'latitude' => -6.3061480,
+            'longitude' => 106.7528450,
         ]);
 
         // Pelapor 1 resolved report (assigned to Petugas 1) + 5-star rating
@@ -112,9 +112,9 @@ class DashboardAndMapTest extends TestCase
 
         $pelapor = User::factory()->pelapor()->create();
         $location = Location::factory()->create([
-            'code' => 'FST-C-201',
-            'latitude' => -7.0507820,
-            'longitude' => 110.4404490,
+            'code' => 'PLT-201',
+            'latitude' => -6.3064000,
+            'longitude' => 106.7534000,
         ]);
         $report = Report::factory()->create([
             'user_id' => $pelapor->id,
@@ -125,7 +125,7 @@ class DashboardAndMapTest extends TestCase
         $this->actingAs($pelapor)
             ->get(route('reports.show', $report))
             ->assertOk()
-            ->assertSee('https://maps.google.com/maps?q=-7.0507820,110.4404490&z=18&output=embed')
+            ->assertSee('https://maps.google.com/maps?q=-6.3064000,106.7534000&z=18&output=embed')
             ->assertDontSee('maps.googleapis.com/maps/api/js', false);
 
         // Configured API key mode loads Google Maps JS API alongside fallback iframe
@@ -147,18 +147,18 @@ class DashboardAndMapTest extends TestCase
         $pelapor2 = User::factory()->pelapor()->create();
 
         $locActive = Location::factory()->create([
-            'code' => 'FST-A-201',
-            'building' => 'Gedung A Dekanat FST',
-            'room' => 'Ruang Sidang Utama',
-            'latitude' => -7.0496480,
-            'longitude' => 110.4408420,
+            'code' => 'FST-U-201',
+            'building' => 'Gedung Utama FST',
+            'room' => 'Ruang Teater FST',
+            'latitude' => -6.3061250,
+            'longitude' => 106.7528250,
         ]);
         $locClear = Location::factory()->create([
-            'code' => 'FST-D-302',
-            'building' => 'Gedung D Riset & Sains',
-            'room' => 'Lab Bioteknologi',
-            'latitude' => -7.0512830,
-            'longitude' => 110.4416240,
+            'code' => 'PLT-401',
+            'building' => 'Gedung Pusat Laboratorium Terpadu (PLT)',
+            'room' => 'Lab Fisika Lanjutan & Kimia Dasar',
+            'latitude' => -6.3064720,
+            'longitude' => 106.7534700,
         ]);
 
         Report::factory()->create([
@@ -179,20 +179,20 @@ class DashboardAndMapTest extends TestCase
 
         // Admin sees all locations, embed fallback mode badge, and both active ticket titles
         $this->actingAs($admin)
-            ->get(route('maps.index', ['location' => 'FST-A-201']))
+            ->get(route('maps.index', ['location' => 'FST-U-201']))
             ->assertOk()
-            ->assertSee('FST-A-201')
-            ->assertSee('FST-D-302')
+            ->assertSee('FST-U-201')
+            ->assertSee('PLT-401')
             ->assertSee('AC Bocor Pelapor Satu')
             ->assertSee('Keluhan Privat Pelapor Dua')
             ->assertSee('output=embed', false);
 
         // Pelapor 1 sees all campus locations and aggregate active counts, but only their own ticket details
         $this->actingAs($pelapor1)
-            ->get(route('maps.index', ['location' => 'FST-A-201']))
+            ->get(route('maps.index', ['location' => 'FST-U-201']))
             ->assertOk()
-            ->assertSee('FST-A-201')
-            ->assertSee('FST-D-302')
+            ->assertSee('FST-U-201')
+            ->assertSee('PLT-401')
             ->assertSee('AC Bocor Pelapor Satu')
             ->assertDontSee('Keluhan Privat Pelapor Dua');
 

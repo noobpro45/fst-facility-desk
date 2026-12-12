@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Peta Fasilitas Kampus',
-    'subtitle' => 'Pemetaan titik gedung dan ruangan Fakultas Sains dan Teknologi beserta pemantauan jumlah laporan aktif.',
+    'subtitle' => 'Pemetaan titik gedung dan ruangan Fakultas Sains dan Teknologi — UIN Syarif Hidayatullah Jakarta beserta pemantauan jumlah laporan aktif.',
 
     'mode_js_api' => 'Google Maps JS API Aktif',
     'mode_embed_fallback' => 'Mode Peta Koordinat Tersemat',

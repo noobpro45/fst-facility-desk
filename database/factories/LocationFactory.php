@@ -23,8 +23,8 @@ class LocationFactory extends Factory
             'building' => sprintf('Gedung %s FST', $buildingCode),
             'floor' => sprintf('Lantai %d', $floorNumber),
             'room' => sprintf('Ruang %s-%d', $buildingCode, $roomNumber),
-            'latitude' => fake()->latitude(-7.0600000, -7.0450000),
-            'longitude' => fake()->longitude(110.4350000, 110.4480000),
+            'latitude' => fake()->latitude(-6.3080000, -6.3040000),
+            'longitude' => fake()->longitude(106.7510000, 106.7550000),
             'description' => fake()->sentence(),
             'is_active' => true,
         ];

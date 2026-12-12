@@ -1,6 +1,6 @@
 # FST Facility Desk — Campus Service & Facility Management
 
-Platform web pelaporan kerusakan dan manajemen pemeliharaan fasilitas kampus untuk **Fakultas Sains dan Teknologi**, dibangun menggunakan **Laravel 13**, **Blade**, **Tailwind CSS v4**, **Alpine.js**, dan **Chart.js**.
+Platform web pelaporan kerusakan dan manajemen pemeliharaan fasilitas kampus untuk **Fakultas Sains dan Teknologi — UIN Syarif Hidayatullah Jakarta** (Jl. Ir. H. Juanda No. 95, Ciputat, Tangerang Selatan), dibangun menggunakan **Laravel 13**, **Blade**, **Tailwind CSS v4**, **Alpine.js**, dan **Chart.js**.
 
 Aplikasi ini memfasilitasi mahasiswa, dosen, dan tenaga kependidikan dalam melaporkan kerusakan fasilitas perkuliahan maupun laboratorium beserta bukti foto, memantau status penanganan secara transparan, berdiskusi dengan teknisi, melihat pemetaan titik gedung/ruangan melalui Google Maps, serta mengevaluasi kualitas perbaikan.
 
@@ -69,11 +69,11 @@ Seluruh akun demo hasil `php artisan migrate:fresh --seed` menggunakan kata sand
 
 | Peran (`Role`) | Nama Pengguna | Email Login | Password | Unit / Departemen |
 | :--- | :--- | :--- | :--- | :--- |
-| **Admin** | Dr. Hendra Wijaya, M.Kom. | `admin@fst.ac.id` | `password` | Subbagian Umum & Sarpras FST |
-| **Petugas** | Rizky Pratama, A.Md.T. | `petugas1@fst.ac.id` | `password` | Unit Jaringan & Laboratorium Komputasi |
-| **Petugas** | Siti Nurhaliza, S.T. | `petugas2@fst.ac.id` | `password` | Unit Pemeliharaan Gedung & Utilitas |
-| **Pelapor** | Nadia Putri Maharani | `mahasiswa@fst.ac.id` | `password` | S1 Informatika |
-| **Pelapor** | Ir. Bagus Santoso, M.Sc. | `dosen@fst.ac.id` | `password` | Departemen Fisika |
+| **Admin** | Dr. Hendra Wijaya, M.Kom. | `admin.fst@uinjkt.ac.id` | `password` | Subbagian Umum & Sarpras FST |
+| **Petugas** | Rizky Pratama, A.Md.T. | `teknisi.sarpras@uinjkt.ac.id` | `password` | Teknisi Gedung FST |
+| **Petugas** | Siti Nurhaliza, S.T. | `pranata.plt@uinjkt.ac.id` | `password` | Pranata Laboratorium PLT FST |
+| **Pelapor** | Nadia Putri Maharani | `mahasiswa.ti@mhs.uinjkt.ac.id` | `password` | Mahasiswa Teknik Informatika (`11220910000045`) |
+| **Pelapor** | Ir. Bagus Santoso, M.Sc. | `dosen.ti@uinjkt.ac.id` | `password` | Dosen Teknik Informatika (`198804122015031002`) |
 
 ---
 

@@ -26,10 +26,10 @@ class AuthAndRoleTest extends TestCase
     {
         $response = $this->post(route('register.store'), [
             'name' => 'Mahasiswa Baru FST',
-            'email' => 'maba@fst.ac.id',
-            'identity_number' => '24060126120001',
+            'email' => 'maba@mhs.uinjkt.ac.id',
+            'identity_number' => '11220910000099',
             'phone' => '081234567890',
-            'unit_or_department' => 'S1 Informatika',
+            'unit_or_department' => 'Teknik Informatika',
             'role' => 'admin',
             'password' => 'password123',
             'password_confirmation' => 'password123',
@@ -38,7 +38,7 @@ class AuthAndRoleTest extends TestCase
         $response->assertRedirect(route('dashboard'));
         $this->assertAuthenticated();
 
-        $user = User::where('email', 'maba@fst.ac.id')->firstOrFail();
+        $user = User::where('email', 'maba@mhs.uinjkt.ac.id')->firstOrFail();
         $this->assertSame(UserRole::Pelapor, $user->role);
         $this->assertTrue($user->is_active);
     }
@@ -46,12 +46,12 @@ class AuthAndRoleTest extends TestCase
     public function test_active_user_can_login_and_logout(): void
     {
         $user = User::factory()->pelapor()->create([
-            'email' => 'pelapor@fst.ac.id',
+            'email' => 'pelapor@uinjkt.ac.id',
             'password' => 'secret1234',
         ]);
 
         $loginResponse = $this->post(route('login.store'), [
-            'email' => 'pelapor@fst.ac.id',
+            'email' => 'pelapor@uinjkt.ac.id',
             'password' => 'secret1234',
         ]);
 
@@ -66,12 +66,12 @@ class AuthAndRoleTest extends TestCase
     public function test_inactive_user_cannot_login_and_is_logged_out_if_deactivated(): void
     {
         $inactiveUser = User::factory()->inactive()->create([
-            'email' => 'nonaktif@fst.ac.id',
+            'email' => 'nonaktif@uinjkt.ac.id',
             'password' => 'password123',
         ]);
 
         $this->post(route('login.store'), [
-            'email' => 'nonaktif@fst.ac.id',
+            'email' => 'nonaktif@uinjkt.ac.id',
             'password' => 'password123',
         ])->assertSessionHasErrors('email');
 

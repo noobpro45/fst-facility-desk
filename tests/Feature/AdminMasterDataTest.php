@@ -39,8 +39,8 @@ class AdminMasterDataTest extends TestCase
             $this->assertDatabaseHas('categories', ['name_id' => $name]);
         }
 
-        $this->assertGreaterThanOrEqual(12, Location::count());
-        $sampleLocation = Location::where('code', 'FST-C-201')->firstOrFail();
+        $this->assertGreaterThanOrEqual(10, Location::count());
+        $sampleLocation = Location::where('code', 'PLT-201')->firstOrFail();
         $this->assertNotNull($sampleLocation->latitude);
         $this->assertNotNull($sampleLocation->longitude);
         $this->assertTrue($sampleLocation->hasCoordinates());
@@ -211,7 +211,7 @@ class AdminMasterDataTest extends TestCase
         $this->actingAs($admin)
             ->post(route('admin.users.store'), [
                 'name' => 'Teknisi Baru FST',
-                'email' => 'teknisi.baru@fst.ac.id',
+                'email' => 'teknisi.baru@uinjkt.ac.id',
                 'role' => UserRole::Petugas->value,
                 'identity_number' => '199105052020011002',
                 'phone' => '081299988877',
@@ -223,7 +223,7 @@ class AdminMasterDataTest extends TestCase
             ])
             ->assertRedirect(route('admin.users.index'));
 
-        $managed = User::where('email', 'teknisi.baru@fst.ac.id')->firstOrFail();
+        $managed = User::where('email', 'teknisi.baru@uinjkt.ac.id')->firstOrFail();
         $this->assertSame(UserRole::Petugas, $managed->role);
 
         // Toggle active status of another user
@@ -236,7 +236,7 @@ class AdminMasterDataTest extends TestCase
         $this->actingAs($admin)
             ->put(route('admin.users.update', $managed), [
                 'name' => 'Teknisi Senior FST',
-                'email' => 'teknisi.baru@fst.ac.id',
+                'email' => 'teknisi.baru@uinjkt.ac.id',
                 'role' => UserRole::Admin->value,
                 'identity_number' => '199105052020011002',
                 'phone' => '081299988877',

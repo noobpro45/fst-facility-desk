@@ -2,7 +2,7 @@
 
 ## 1.1 Gambaran Umum Aplikasi
 
-**FST Facility Desk (Campus Service & Facility Management)** adalah aplikasi web layanan pelaporan kerusakan dan pemeliharaan fasilitas kampus untuk **Fakultas Sains dan Teknologi (FST)**. Aplikasi ini dirancang untuk menghubungkan civitas akademika (mahasiswa, dosen, dan tenaga kependidikan) dengan tim sarana-prasarana serta pengelola fakultas dalam satu alur kerja digital yang terukur.
+**FST Facility Desk (Campus Service & Facility Management)** adalah aplikasi web layanan pelaporan kerusakan dan pemeliharaan fasilitas kampus untuk **Fakultas Sains dan Teknologi — UIN Syarif Hidayatullah Jakarta** (Jl. Ir. H. Juanda No. 95, Ciputat, Tangerang Selatan). Aplikasi ini dirancang untuk menghubungkan civitas akademika (mahasiswa, dosen, dan tenaga kependidikan) dengan tim sarana-prasarana serta pengelola fakultas dalam satu alur kerja digital yang terukur.
 
 Secara fungsional, sistem mencakup siklus hidup penanganan fasilitas kampus secara utuh: registrasi dan autentikasi tiga peran pengguna (**Admin**, **Petugas**, dan **Pelapor**), pengelolaan data master kategori dan lokasi gedung/lantai/ruangan berkoordinat GPS, pengiriman tiket pengaduan disertai bukti foto kerusakan, pelacakan transisi status penanganan (`Menunggu`, `Diproses`, `Selesai`, `Ditolak`), ruang diskusi dua arah pada tiket, notifikasi in-app berbasis basis data, penilaian kualitas penanganan `1–5` bintang, dashboard analitik Bento Grid interaktif berbasis **Chart.js**, pemetaan titik gedung menggunakan **Google Maps**, serta pergantian bahasa antarmuka **Indonesia (`id`)** dan **Inggris (`en`)**.
 
@@ -1017,26 +1017,26 @@ Perintah `php artisan migrate:fresh --seed` secara otomatis menyiapkan lima akun
 
 | No | Peran (`Role`) | Nama Lengkap | Email Login | Password | Unit / Program Studi | Bahasa Awal |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Admin** | Dr. Hendra Wijaya, M.Kom. | `admin@fst.ac.id` | `password` | Subbagian Umum & Sarpras FST | `id` |
-| 2 | **Petugas** | Rizky Pratama, A.Md.T. | `petugas1@fst.ac.id` | `password` | Unit Jaringan & Laboratorium Komputasi | `id` |
-| 3 | **Petugas** | Siti Nurhaliza, S.T. | `petugas2@fst.ac.id` | `password` | Unit Pemeliharaan Gedung & Utilitas | `id` |
-| 4 | **Pelapor** | Nadia Putri Maharani | `mahasiswa@fst.ac.id` | `password` | S1 Informatika | `id` |
-| 5 | **Pelapor** | Ir. Bagus Santoso, M.Sc. | `dosen@fst.ac.id` | `password` | Departemen Fisika | `en` |
+| 1 | **Admin** | Dr. Hendra Wijaya, M.Kom. | `admin.fst@uinjkt.ac.id` | `password` | Subbagian Umum & Sarpras FST | `id` |
+| 2 | **Petugas** | Rizky Pratama, A.Md.T. | `teknisi.sarpras@uinjkt.ac.id` | `password` | Teknisi Gedung FST | `id` |
+| 3 | **Petugas** | Siti Nurhaliza, S.T. | `pranata.plt@uinjkt.ac.id` | `password` | Pranata Laboratorium PLT FST | `id` |
+| 4 | **Pelapor** | Nadia Putri Maharani | `mahasiswa.ti@mhs.uinjkt.ac.id` | `password` | Mahasiswa Teknik Informatika (`11220910000045`) | `id` |
+| 5 | **Pelapor** | Ir. Bagus Santoso, M.Sc. | `dosen.ti@uinjkt.ac.id` | `password` | Dosen Teknik Informatika (`198804122015031002`) | `en` |
 
 ## 6.3 Skenario Uji Coba Fungsional End-to-End
 
 Gunakan langkah berikut untuk mendemonstrasikan seluruh fitur utama dan fitur bonus aplikasi:
 
-1. **Uji Alur Pelapor (`mahasiswa@fst.ac.id`):**
+1. **Uji Alur Pelapor (`mahasiswa.ti@mhs.uinjkt.ac.id`):**
    - Masuk ke aplikasi, amati **Dashboard Bento Grid** yang hanya merangkum laporan pribadi milik Nadia beserta grafik Chart.js.
-   - Buka menu **Peta Fasilitas Kampus**, pilih salah satu ruang kuliah/laboratorium, lalu klik **Laporkan Kerusakan** sehingga Gedung, Lantai, dan Ruangan terisi otomatis.
+   - Buka menu **Peta Fasilitas Kampus**, pilih salah satu ruang kuliah/laboratorium (misalnya `FST-U-201` Ruang Teater FST atau `PLT-201` Lab Komputasi & Pemrograman TI), lalu klik **Laporkan Kerusakan** sehingga Gedung, Lantai, dan Ruangan terisi otomatis.
    - Unggah foto bukti kerusakan (`JPG`/`PNG` maks `2MB`), kirim laporan, dan catat kode tiket `FST-2026-XXXX`.
    - Buka tiket selesai `FST-2026-0006` pada menu **Riwayat Pengaduan**, lalu berikan penilaian **Rating Penanganan `1–5` bintang** beserta ulasan singkat.
-2. **Uji Alur Petugas (`petugas1@fst.ac.id`):**
+2. **Uji Alur Petugas (`teknisi.sarpras@uinjkt.ac.id`):**
    - Masuk sebagai Petugas, klik ikon **Lonceng Notifikasi** di topbar untuk melihat pemberitahuan laporan baru.
    - Buka laporan berstatus `Menunggu` yang belum memiliki petugas, klik **Ambil Tugas** (*self-claim*), ubah status menjadi **Diproses**, dan kirim komentar balasan kepada Pelapor.
    - Ubah status dari **Diproses** menjadi **Selesai** sambil mengunggah foto bukti perbaikan.
-3. **Uji Alur Admin (`admin@fst.ac.id`):**
+3. **Uji Alur Admin (`admin.fst@uinjkt.ac.id`):**
    - Amati **Dashboard Statistik Global** yang menampilkan rasio penyelesaian kampus dan indeks rata-rata kepuasan layanan.
    - Buka menu **Master Kategori**, **Master Lokasi**, dan **Manajemen Pengguna** untuk menguji operasi CRUD serta proteksi integritas relasi saat mencoba menghapus kategori yang sudah memiliki laporan.
    - Gunakan **Language Switcher (`ID` / `EN`)** di pojok kanan atas untuk memverifikasi perubahan bahasa antarmuka dan nama kategori secara menyeluruh.

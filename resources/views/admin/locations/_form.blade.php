@@ -103,7 +103,7 @@
                     type="number"
                     step="0.0000001"
                     x-model="lat"
-                    placeholder="-7.0507820"
+                    placeholder="-6.3061000"
                     class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] focus:border-[#047857] focus:outline-none"
                 >
                 @error('latitude')
@@ -121,7 +121,7 @@
                     type="number"
                     step="0.0000001"
                     x-model="lng"
-                    placeholder="110.4404490"
+                    placeholder="106.7528000"
                     class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[#E2E8F0] focus:border-[#047857] focus:outline-none"
                 >
                 @error('longitude')

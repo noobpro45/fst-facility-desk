@@ -2,7 +2,7 @@
 
 return [
     'title' => 'Campus Facility Map',
-    'subtitle' => 'Spatial directory of Faculty of Science and Technology buildings and rooms with live active report counts.',
+    'subtitle' => 'Spatial directory of Faculty of Science and Technology — UIN Syarif Hidayatullah Jakarta buildings and rooms with live active report counts.',
 
     'mode_js_api' => 'Google Maps JS API Active',
     'mode_embed_fallback' => 'Coordinate Embed Map Mode',

@@ -18,20 +18,32 @@ class AuthenticatedSessionController extends Controller
             [
                 'role_key' => 'admin',
                 'name' => 'Dr. Hendra Wijaya, M.Kom.',
-                'email' => 'admin@fst.ac.id',
+                'email' => 'admin.fst@uinjkt.ac.id',
                 'unit' => 'Subbagian Umum & Sarpras FST',
             ],
             [
                 'role_key' => 'petugas',
                 'name' => 'Rizky Pratama, A.Md.T.',
-                'email' => 'petugas1@fst.ac.id',
-                'unit' => 'Unit Jaringan & Lab Komputasi',
+                'email' => 'teknisi.sarpras@uinjkt.ac.id',
+                'unit' => 'Teknisi Gedung FST',
+            ],
+            [
+                'role_key' => 'petugas',
+                'name' => 'Siti Nurhaliza, S.T.',
+                'email' => 'pranata.plt@uinjkt.ac.id',
+                'unit' => 'Pranata Laboratorium PLT FST',
             ],
             [
                 'role_key' => 'pelapor',
                 'name' => 'Nadia Putri Maharani',
-                'email' => 'mahasiswa@fst.ac.id',
-                'unit' => 'S1 Informatika',
+                'email' => 'mahasiswa.ti@mhs.uinjkt.ac.id',
+                'unit' => 'Mahasiswa Teknik Informatika',
+            ],
+            [
+                'role_key' => 'pelapor',
+                'name' => 'Ir. Bagus Santoso, M.Sc.',
+                'email' => 'dosen.ti@uinjkt.ac.id',
+                'unit' => 'Dosen Teknik Informatika',
             ],
         ];
 

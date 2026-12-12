@@ -9,12 +9,12 @@ return [
     'registered_welcome' => 'Reporter account created. Welcome to the FST Facility Service Desk.',
 
     'login_title' => 'Sign in to Facility Service Desk',
-    'login_subtitle' => 'Use your Faculty of Science and Technology account to continue.',
+    'login_subtitle' => 'Use your Faculty of Science and Technology — UIN Syarif Hidayatullah Jakarta account to continue.',
     'register_title' => 'Create Campus Reporter Account',
-    'register_subtitle' => 'For FST students, lecturers, and academic staff reporting facility issues.',
+    'register_subtitle' => 'For FST UIN Jakarta students, lecturers, and academic staff reporting facility issues.',
 
     'email_label' => 'Institutional email address',
-    'email_placeholder' => 'name@fst.ac.id',
+    'email_placeholder' => 'name@uinjkt.ac.id',
     'password_label' => 'Password',
     'password_placeholder' => 'At least 8 characters',
     'password_confirm_label' => 'Confirm password',
@@ -22,11 +22,11 @@ return [
     'name_label' => 'Full name (with academic title if applicable)',
     'name_placeholder' => 'Example: Nadia Putri Maharani',
     'identity_label' => 'Student / Staff ID (NIM / NIP / NIDN)',
-    'identity_placeholder' => 'Example: 24060123130042',
+    'identity_placeholder' => 'Example: 11220910000045',
     'phone_label' => 'Phone / WhatsApp number',
     'phone_placeholder' => 'Example: 0812xxxxxxxx',
     'unit_label' => 'Department or study program',
-    'unit_placeholder' => 'Example: B.Sc. Informatics',
+    'unit_placeholder' => 'Example: Informatics Engineering',
     'remember_me' => 'Keep me signed in on this device',
 
     'login_button' => 'Sign in to workspace',
@@ -37,7 +37,7 @@ return [
     'login_link' => 'Sign in instead',
     'auto_pelapor_notice' => 'Self-registration automatically assigns the Campus Reporter role. Officer and Administrator accounts are provisioned by General Affairs.',
 
-    'brand_faculty' => 'Faculty of Science and Technology',
+    'brand_faculty' => 'Faculty of Science and Technology — UIN Syarif Hidayatullah Jakarta',
     'brand_system' => 'Campus Service & Facility Maintenance Desk',
     'brand_summary' => 'Unified reporting workspace for classrooms, laboratories, network infrastructure, and building utilities with transparent status tracking.',
     'flow_step_1_title' => 'Submit report with photo evidence',

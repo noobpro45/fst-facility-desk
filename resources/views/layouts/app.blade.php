@@ -332,6 +332,13 @@
                     {{ $slot }}
                 </div>
             </main>
+
+            <footer class="border-t border-[#E2E8F0] bg-white px-4 sm:px-6 lg:px-8 py-3">
+                <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px] text-slate-500">
+                    <span class="font-medium text-slate-600">{{ __('auth.brand_faculty') }}</span>
+                    <span>{{ __('ui.institutional_address') }}</span>
+                </div>
+            </footer>
         </div>
     </div>
 </body>

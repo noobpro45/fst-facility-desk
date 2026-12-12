@@ -2,7 +2,8 @@
 
 return [
     'app_name' => 'FST Facility Desk',
-    'faculty_short' => 'Faculty of Science & Tech',
+    'faculty_short' => 'FST — UIN Syarif Hidayatullah Jakarta',
+    'institutional_address' => 'Jl. Ir. H. Juanda No. 95, Ciputat, Tangerang Selatan',
     'nav_group_workspace' => 'Workspace',
     'nav_group_operations' => 'Operations & Oversight',
     'nav_group_master' => 'Master Data',

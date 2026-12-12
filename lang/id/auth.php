@@ -9,12 +9,12 @@ return [
     'registered_welcome' => 'Akun pelapor berhasil dibuat. Selamat datang di layanan fasilitas FST.',
 
     'login_title' => 'Masuk ke Meja Layanan Fasilitas',
-    'login_subtitle' => 'Gunakan akun civitas atau petugas Fakultas Sains dan Teknologi untuk melanjutkan.',
+    'login_subtitle' => 'Gunakan akun civitas atau petugas Fakultas Sains dan Teknologi — UIN Syarif Hidayatullah Jakarta untuk melanjutkan.',
     'register_title' => 'Daftar Akun Pelapor Civitas',
-    'register_subtitle' => 'Khusus mahasiswa, dosen, dan tenaga kependidikan FST untuk pelaporan fasilitas.',
+    'register_subtitle' => 'Khusus mahasiswa, dosen, dan tenaga kependidikan FST UIN Jakarta untuk pelaporan fasilitas.',
 
     'email_label' => 'Alamat email institusi',
-    'email_placeholder' => 'nama@fst.ac.id',
+    'email_placeholder' => 'nama@uinjkt.ac.id',
     'password_label' => 'Kata sandi',
     'password_placeholder' => 'Minimal 8 karakter',
     'password_confirm_label' => 'Konfirmasi kata sandi',
@@ -22,11 +22,11 @@ return [
     'name_label' => 'Nama lengkap beserta gelar (opsional)',
     'name_placeholder' => 'Contoh: Nadia Putri Maharani',
     'identity_label' => 'NIM / NIP / NIDN',
-    'identity_placeholder' => 'Contoh: 24060123130042',
+    'identity_placeholder' => 'Contoh: 11220910000045',
     'phone_label' => 'Nomor telepon / WhatsApp',
     'phone_placeholder' => 'Contoh: 0812xxxxxxxx',
     'unit_label' => 'Program studi atau unit kerja',
-    'unit_placeholder' => 'Contoh: S1 Informatika',
+    'unit_placeholder' => 'Contoh: Teknik Informatika',
     'remember_me' => 'Tetap masuk di perangkat ini',
 
     'login_button' => 'Masuk ke sistem',
@@ -37,7 +37,7 @@ return [
     'login_link' => 'Masuk ke akun',
     'auto_pelapor_notice' => 'Pendaftaran mandiri otomatis tercatat sebagai Pelapor Civitas. Akun Petugas dan Admin dikelola oleh Subbagian Umum & Sarpras.',
 
-    'brand_faculty' => 'Fakultas Sains dan Teknologi',
+    'brand_faculty' => 'Fakultas Sains dan Teknologi — UIN Syarif Hidayatullah Jakarta',
     'brand_system' => 'Layanan Pemeliharaan & Pengaduan Fasilitas Kampus',
     'brand_summary' => 'Sistem terpadu pelaporan kerusakan ruang kuliah, laboratorium, jaringan, dan utilitas gedung dengan pelacakan status transparan.',
     'flow_step_1_title' => 'Kirim laporan beserta bukti foto',
