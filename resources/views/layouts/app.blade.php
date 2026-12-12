@@ -341,5 +341,6 @@
             </footer>
         </div>
     </div>
+    <x-locale-toast />
 </body>
 </html>

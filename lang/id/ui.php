@@ -26,7 +26,7 @@ return [
     'language_label' => 'Bahasa',
     'lang_id' => 'Indonesia',
     'lang_en' => 'English',
-    'locale_switched' => 'Bahasa antarmuka berhasil diperbarui.',
+    'locale_switched' => 'Bahasa antarmuka diubah ke Bahasa Indonesia',
     'active_badge' => 'Aktif',
     'inactive_badge' => 'Nonaktif',
     'optional' => 'Opsional',

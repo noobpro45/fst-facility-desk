@@ -47,6 +47,7 @@ return [
     'flow_step_3_title' => 'Evaluasi hasil penanganan',
     'flow_step_3_desc' => 'Berdiskusi langsung pada detail tiket dan berikan penilaian mutu setelah perbaikan tuntas.',
 
+    'demo_modal_trigger' => 'Akses Cepat Akun Demo',
     'demo_panel_title' => 'Akses cepat akun demonstrasi',
     'demo_panel_hint' => 'Klik salah satu baris untuk mengisi email dan kata sandi standar (password).',
     'demo_fill_action' => 'Gunakan',

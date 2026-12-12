@@ -26,7 +26,7 @@ return [
     'language_label' => 'Language',
     'lang_id' => 'Indonesia',
     'lang_en' => 'English',
-    'locale_switched' => 'Interface language updated.',
+    'locale_switched' => 'Interface language switched to English',
     'active_badge' => 'Active',
     'inactive_badge' => 'Inactive',
     'optional' => 'Optional',

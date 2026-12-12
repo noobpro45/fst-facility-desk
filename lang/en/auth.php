@@ -47,6 +47,7 @@ return [
     'flow_step_3_title' => 'Review & rate completed work',
     'flow_step_3_desc' => 'Communicate directly on the ticket thread and rate service quality once resolved.',
 
+    'demo_modal_trigger' => 'Quick Demo Account Access',
     'demo_panel_title' => 'Quick demo account access',
     'demo_panel_hint' => 'Select any row to fill in the email and default password (password).',
     'demo_fill_action' => 'Use',

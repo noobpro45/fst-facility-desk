@@ -24,6 +24,6 @@ class LocaleController extends Controller
 
         return redirect()
             ->back(fallback: $request->user() ? route('dashboard') : route('login'))
-            ->with('status', __('ui.locale_switched'));
+            ->with('locale_switched', __('ui.locale_switched'));
     }
 }
