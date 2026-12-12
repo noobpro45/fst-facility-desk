@@ -156,7 +156,7 @@
                             <dd class="mt-1 space-y-1">
                                 <p class="font-mono text-[11px] font-semibold text-slate-700">{{ $report->location->code }}</p>
                                 <p class="font-medium text-slate-900">{{ $report->location->building }}</p>
-                                <p class="text-slate-600">{{ $report->location->floor }} · {{ $report->location->room }}</p>
+                                <p class="text-slate-600">{{ $report->location->floor }} - {{ $report->location->room }}</p>
                                 @if ($report->location->googleMapsUrl())
                                     <a
                                         href="{{ $report->location->googleMapsUrl() }}"
@@ -212,6 +212,9 @@
                         </div>
                     </dl>
                 </div>
+
+                {{-- Facility Location Pin Map (Google Maps JS API + Coordinate Embed Fallback) --}}
+                @include('reports.partials.location-map', ['report' => $report])
 
                 {{-- Petugas Self-Claim Card --}}
                 @can('claim', $report)

@@ -8,7 +8,7 @@
         'code' => $loc->code,
     ])->values();
 
-    $selectedLocationId = old('location_id', $isEdit ? $report->location_id : '');
+    $selectedLocationId = old('location_id', $isEdit ? $report->location_id : request('location_id', ''));
     $selectedLocation = $locations->firstWhere('id', (int) $selectedLocationId);
     $initialBuilding = $selectedLocation?->building ?? '';
     $initialFloor = $selectedLocation?->floor ?? '';

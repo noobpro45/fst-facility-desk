@@ -1,58 +1,91 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# FST Facility Desk — Campus Service & Facility Management
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform web pelaporan kerusakan dan manajemen pemeliharaan fasilitas kampus untuk **Fakultas Sains dan Teknologi**, dibangun menggunakan **Laravel 13**, **Blade**, **Tailwind CSS v4**, **Alpine.js**, dan **Chart.js**.
 
-## About Laravel
+Aplikasi ini memfasilitasi mahasiswa, dosen, dan tenaga kependidikan dalam melaporkan kerusakan fasilitas perkuliahan maupun laboratorium beserta bukti foto, memantau status penanganan secara transparan, berdiskusi dengan teknisi, melihat pemetaan titik gedung/ruangan melalui Google Maps, serta mengevaluasi kualitas perbaikan.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama & Bonus
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Autentikasi & Pemisahan Ketat 3 Role (`Middleware` + `Policy`):**
+   - **Admin:** Pengelola sistem penuh, CRUD master kategori, lokasi berkoordinat GPS, manajemen akun pengguna, penugasan petugas, pemantauan analitik global kampus, dan moderasi komentar.
+   - **Petugas:** Tim teknis sarana-prasarana yang mengambil tugas (*self-claim*) laporan `Menunggu`, memperbarui status pengerjaan, mengunggah foto bukti perbaikan, serta berdiskusi dengan pelapor.
+   - **Pelapor:** Civitas akademika (mahasiswa/dosen/tendik) yang membuat laporan kerusakan, memantau riwayat pengaduan pribadi, berdiskusi pada tiket miliknya, dan memberikan rating `1–5` bintang setelah laporan `Selesai`.
+2. **Alur Pelaporan & Upload Foto Bukti:**
+   - Kode tiket unik otomatis (`FST-YYYY-XXXX`), pemilihan lokasi bertingkat (`Gedung -> Lantai -> Ruangan`), validasi upload foto `JPG/JPEG/PNG` maks `2MB` ke `storage/app/public/reports`, serta foto bukti penyelesaian perbaikan.
+3. **Pencarian, Filter Multi-Kriteria & Pagination:**
+   - Filter berdasarkan kata kunci kode tiket/judul, kategori, gedung, status, prioritas, dan rentang tanggal dengan `withQueryString()`.
+4. **Kolaborasi, Notifikasi In-App & Rating Penanganan:**
+   - Thread komentar dua arah beserta log perubahan status otomatis, notifikasi lonceng real-time berbasis database (`notifications`), dan formulir rating kepuasan penanganan.
+5. **Dashboard Statistik Bento Grid & Chart.js:**
+   - Tata letak Bento Grid asimetris dengan metrik monospasi (`JetBrains Mono`), indeks kepuasan bintang, grafik **Jumlah Pengaduan per Status** (Doughnut), dan **Jumlah Pengaduan per Kategori** (Stacked Horizontal Bar) yang adaptif sesuai role pengguna.
+6. **Integrasi Google Maps Dual-Mode:**
+   - Peta titik lokasi fasilitas pada halaman **Detail Laporan** dan direktori interaktif **Peta Fasilitas Kampus** (`/maps`), mendukung `GOOGLE_MAPS_API_KEY` (Google Maps JS API) sekaligus *fallback* otomatis ke **Google Maps Embed iframe** berbasis koordinat `latitude,longitude` tanpa memerlukan API key.
+7. **Language Switcher Dwibahasa (`ID` / `EN`):**
+   - Seluruh antarmuka dan pesan sistem mendukung pergantian bahasa Indonesia dan Inggris secara instan.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Persyaratan Sistem
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- **PHP** `>= 8.3` dengan ekstensi: `pdo_sqlite` & `sqlite3` (atau `pdo_mysql`), `fileinfo`, `gd`, `mbstring`, `openssl`
+- **Composer** `2.x`
+- **Node.js** `>= 20.x` & **npm**
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Panduan Instalasi Cepat
 
 ```bash
-composer require laravel/boost --dev
+# 1. Salin berkas environment dan buat application key
+cp .env.example .env
+php artisan key:generate
 
-php artisan boost:install
+# 2. Pastikan berkas database SQLite tersedia (jika memakai DB_CONNECTION=sqlite)
+touch database/database.sqlite
+
+# 3. Jalankan migrasi tabel beserta seluruh seeder data awal & akun demo
+php artisan migrate:fresh --seed
+
+# 4. Buat symbolic link penyimpanan publik untuk foto laporan
+php artisan storage:link
+
+# 5. Pasang dependensi frontend dan build aset Vite (Tailwind CSS, Alpine.js, Chart.js)
+npm install
+npm run build
+
+# 6. Jalankan server lokal
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `http://localhost:8000` pada peramban. Untuk mengaktifkan mode peta multi-marker Google Maps JS API (opsional), isi variabel `GOOGLE_MAPS_API_KEY` pada `.env`; apabila dikosongkan, aplikasi otomatis menggunakan mode peta koordinat tersemat (*Google Maps Embed*).
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Akun Demo Uji Coba
 
-## Code of Conduct
+Seluruh akun demo hasil `php artisan migrate:fresh --seed` menggunakan kata sandi **`password`**:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Peran (`Role`) | Nama Pengguna | Email Login | Password | Unit / Departemen |
+| :--- | :--- | :--- | :--- | :--- |
+| **Admin** | Dr. Hendra Wijaya, M.Kom. | `admin@fst.ac.id` | `password` | Subbagian Umum & Sarpras FST |
+| **Petugas** | Rizky Pratama, A.Md.T. | `petugas1@fst.ac.id` | `password` | Unit Jaringan & Laboratorium Komputasi |
+| **Petugas** | Siti Nurhaliza, S.T. | `petugas2@fst.ac.id` | `password` | Unit Pemeliharaan Gedung & Utilitas |
+| **Pelapor** | Nadia Putri Maharani | `mahasiswa@fst.ac.id` | `password` | S1 Informatika |
+| **Pelapor** | Ir. Bagus Santoso, M.Sc. | `dosen@fst.ac.id` | `password` | Departemen Fisika |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Pengujian Otomatis & Dokumentasi
 
-## License
+Jalankan seluruh *feature* dan *unit test* menggunakan perintah:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan test
+```
+
+Dokumentasi teknis dan panduan langkah demi langkah pembuatan aplikasi tersedia pada:
+- Modul Tutorial Markdown: [`docs/TUTORIAL.md`](docs/TUTORIAL.md)
+- Modul Tutorial Microsoft Word (Format FST UIN Jakarta): [`docs/MODUL_TUTORIAL_FST.docx`](docs/MODUL_TUTORIAL_FST.docx)
+- Arsitektur & Roadmap Pengerjaan: [`ROADMAP.md`](ROADMAP.md)

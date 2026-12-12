@@ -13,6 +13,7 @@ return [
     'nav_my_tasks' => 'Tugas Saya',
     'nav_report_history' => 'Riwayat Pengaduan',
     'nav_create_report' => 'Buat Laporan',
+    'nav_facility_map' => 'Peta Fasilitas Kampus',
     'nav_operations_desk' => 'Meja Operasional',
     'nav_admin_overview' => 'Direktori & Sistem',
     'nav_master_categories' => 'Master Kategori',

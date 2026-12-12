@@ -139,6 +139,20 @@
                                     </a>
                                 </li>
                             @endif
+
+                            <li>
+                                @php $isFacilityMap = request()->routeIs('maps.*'); @endphp
+                                <a
+                                    href="{{ route('maps.index') }}"
+                                    class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isFacilityMap ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                >
+                                    @if ($isFacilityMap)
+                                        <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                    @endif
+                                    <x-icon name="map" class="w-4 h-4 shrink-0" />
+                                    <span>{{ __('ui.nav_facility_map') }}</span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
 

@@ -36,12 +36,25 @@ class Location extends Model
 
     public function fullLabel(): string
     {
-        return "{$this->building} · {$this->floor} · {$this->room}";
+        return "{$this->building} - {$this->floor} - {$this->room}";
     }
 
     public function hasCoordinates(): bool
     {
         return $this->latitude !== null && $this->longitude !== null;
+    }
+
+    public function formattedCoordinates(): ?string
+    {
+        if (! $this->hasCoordinates()) {
+            return null;
+        }
+
+        return sprintf(
+            '%s, %s',
+            number_format((float) $this->latitude, 7, '.', ''),
+            number_format((float) $this->longitude, 7, '.', '')
+        );
     }
 
     public function googleMapsUrl(): ?string
@@ -54,6 +67,20 @@ class Location extends Model
             'https://www.google.com/maps?q=%s,%s',
             number_format((float) $this->latitude, 7, '.', ''),
             number_format((float) $this->longitude, 7, '.', '')
+        );
+    }
+
+    public function googleMapsEmbedUrl(int $zoom = 18): ?string
+    {
+        if (! $this->hasCoordinates()) {
+            return null;
+        }
+
+        return sprintf(
+            'https://maps.google.com/maps?q=%s,%s&z=%d&output=embed',
+            number_format((float) $this->latitude, 7, '.', ''),
+            number_format((float) $this->longitude, 7, '.', ''),
+            $zoom
         );
     }
 

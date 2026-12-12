@@ -219,6 +219,18 @@ class ReportSeeder extends Seeder
                 ]
             );
         }
+
+        $secondResolvedReport = Report::where('ticket_code', 'FST-2026-0007')->first();
+        if ($secondResolvedReport) {
+            ReportRating::updateOrCreate(
+                ['report_id' => $secondResolvedReport->id],
+                [
+                    'user_id' => $dosen->id,
+                    'rating' => 4,
+                    'feedback' => 'Kebocoran pipa wastafel laboratorium sudah teratasi dengan rapi oleh tim utilitas.',
+                ]
+            );
+        }
     }
 
     private function ensureSamplePhotosExist(): void

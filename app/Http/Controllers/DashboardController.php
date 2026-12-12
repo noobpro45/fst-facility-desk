@@ -4,31 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Enums\UserRole;
 use App\Models\User;
+use App\Services\DashboardStatsService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    public function __construct(
+        private readonly DashboardStatsService $statsService,
+    ) {}
+
     public function index(Request $request): View
     {
         $user = $request->user();
+        $stats = $this->statsService->buildForUser($user);
 
-        $roleSummary = [
-            'total_users' => User::count(),
-            'admins' => User::where('role', UserRole::Admin->value)->count(),
-            'staff' => User::where('role', UserRole::Petugas->value)->count(),
-            'reporters' => User::where('role', UserRole::Pelapor->value)->count(),
-        ];
-
-        $recentUsers = $user->isAdmin()
-            ? User::latest('id')->take(5)->get()
-            : collect();
-
-        return view('dashboard.index', [
+        return view('dashboard.index', array_merge([
             'user' => $user,
-            'roleSummary' => $roleSummary,
-            'recentUsers' => $recentUsers,
-        ]);
+        ], $stats));
     }
 
     public function adminOverview(): View

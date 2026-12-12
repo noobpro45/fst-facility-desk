@@ -13,6 +13,7 @@ return [
     'nav_my_tasks' => 'My Tasks',
     'nav_report_history' => 'Report History',
     'nav_create_report' => 'New Report',
+    'nav_facility_map' => 'Campus Facility Map',
     'nav_operations_desk' => 'Operations Desk',
     'nav_admin_overview' => 'Directory & System',
     'nav_master_categories' => 'Categories',
