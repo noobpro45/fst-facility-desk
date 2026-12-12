@@ -24,7 +24,7 @@
         x-show="sidebarOpen"
         x-transition.opacity
         @click="sidebarOpen = false"
-        class="fixed inset-0 z-30 bg-slate-900/30 lg:hidden"
+        class="fixed inset-0 z-40 bg-slate-900/30 lg:hidden"
         aria-hidden="true"
     ></div>
 
@@ -32,7 +32,7 @@
         {{-- Institutional sidebar --}}
         <aside
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full invisible lg:visible lg:translate-x-0'"
-            class="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transition-transform duration-150 ease-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0 overflow-y-auto"
+            class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-[#E2E8F0] flex flex-col justify-between transition-transform duration-150 ease-out lg:sticky lg:top-0 lg:h-screen lg:shrink-0 overflow-y-auto"
         >
             <div>
                 {{-- Brand header --}}
@@ -292,7 +292,7 @@
 
         {{-- Main content area --}}
         <div class="flex-1 flex flex-col min-w-0">
-            <header class="h-14 bg-white border-b border-[#E2E8F0] px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+            <header class="sticky top-0 z-30 h-14 bg-white/95 backdrop-blur border-b border-slate-200 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
                 <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                     <button
                         type="button"
