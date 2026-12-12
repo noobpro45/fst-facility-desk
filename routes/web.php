@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\LocationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
@@ -40,5 +43,11 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/overview', [DashboardController::class, 'adminOverview'])->name('overview');
+
+        Route::resource('categories', CategoryController::class)->except(['show']);
+        Route::resource('locations', LocationController::class)->except(['show']);
+        Route::resource('users', UserController::class)->except(['show']);
+        Route::patch('users/{user}/toggle-active', [UserController::class, 'toggleActive'])
+            ->name('users.toggle-active');
     });
 });

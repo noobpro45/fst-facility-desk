@@ -98,7 +98,7 @@
 
                                 @if ($authUser->isAdmin())
                                     <li>
-                                        @php $isAdminOverview = request()->routeIs('admin.*'); @endphp
+                                        @php $isAdminOverview = request()->routeIs('admin.overview'); @endphp
                                         <a
                                             href="{{ route('admin.overview') }}"
                                             class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isAdminOverview ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
@@ -106,13 +106,60 @@
                                             @if ($isAdminOverview)
                                                 <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
                                             @endif
-                                            <x-icon name="users" class="w-4 h-4 shrink-0" />
+                                            <x-icon name="shield-check" class="w-4 h-4 shrink-0" />
                                             <span>{{ __('ui.nav_admin_overview') }}</span>
                                         </a>
                                     </li>
                                 @endif
                             </ul>
                         </div>
+
+                        @if ($authUser->isAdmin())
+                            <div>
+                                <p class="px-3 mb-1.5 text-xs font-medium text-slate-500">{{ __('ui.nav_group_master') }}</p>
+                                <ul class="space-y-0.5">
+                                    <li>
+                                        @php $isCategories = request()->routeIs('admin.categories.*'); @endphp
+                                        <a
+                                            href="{{ route('admin.categories.index') }}"
+                                            class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isCategories ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                        >
+                                            @if ($isCategories)
+                                                <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                            @endif
+                                            <x-icon name="tag" class="w-4 h-4 shrink-0" />
+                                            <span>{{ __('ui.nav_master_categories') }}</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        @php $isLocations = request()->routeIs('admin.locations.*'); @endphp
+                                        <a
+                                            href="{{ route('admin.locations.index') }}"
+                                            class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isLocations ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                        >
+                                            @if ($isLocations)
+                                                <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                            @endif
+                                            <x-icon name="map-pin" class="w-4 h-4 shrink-0" />
+                                            <span>{{ __('ui.nav_master_locations') }}</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        @php $isUsers = request()->routeIs('admin.users.*'); @endphp
+                                        <a
+                                            href="{{ route('admin.users.index') }}"
+                                            class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isUsers ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                        >
+                                            @if ($isUsers)
+                                                <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                            @endif
+                                            <x-icon name="users" class="w-4 h-4 shrink-0" />
+                                            <span>{{ __('ui.nav_master_users') }}</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        @endif
                     @endif
 
                     <div>
@@ -193,6 +240,13 @@
                         <div class="mb-6 flex items-center gap-2.5 rounded-lg border border-[#A7F3D0] bg-[#ECFDF5] px-4 py-3 text-sm text-[#065F46]">
                             <x-icon name="check-circle-2" class="w-4 h-4 shrink-0" />
                             <span>{{ session('status') }}</span>
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="mb-6 flex items-center gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+                            <x-icon name="alert-circle" class="w-4 h-4 shrink-0" />
+                            <span>{{ session('error') }}</span>
                         </div>
                     @endif
 

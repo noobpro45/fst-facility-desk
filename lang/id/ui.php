@@ -5,11 +5,15 @@ return [
     'faculty_short' => 'Fakultas Sains & Teknologi',
     'nav_group_workspace' => 'Ruang Kerja',
     'nav_group_operations' => 'Operasional & Pengawasan',
+    'nav_group_master' => 'Data Master',
     'nav_group_account' => 'Akun & Preferensi',
 
     'nav_dashboard' => 'Ringkasan Layanan',
     'nav_operations_desk' => 'Meja Operasional',
     'nav_admin_overview' => 'Direktori & Sistem',
+    'nav_master_categories' => 'Master Kategori',
+    'nav_master_locations' => 'Master Lokasi',
+    'nav_master_users' => 'Manajemen Pengguna',
     'nav_profile' => 'Profil & Keamanan',
     'logout' => 'Keluar',
 

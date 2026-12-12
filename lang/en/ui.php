@@ -5,11 +5,15 @@ return [
     'faculty_short' => 'Faculty of Science & Tech',
     'nav_group_workspace' => 'Workspace',
     'nav_group_operations' => 'Operations & Oversight',
+    'nav_group_master' => 'Master Data',
     'nav_group_account' => 'Account & Preferences',
 
     'nav_dashboard' => 'Service Overview',
     'nav_operations_desk' => 'Operations Desk',
     'nav_admin_overview' => 'Directory & System',
+    'nav_master_categories' => 'Categories',
+    'nav_master_locations' => 'Locations',
+    'nav_master_users' => 'User Management',
     'nav_profile' => 'Profile & Security',
     'logout' => 'Sign out',
 
