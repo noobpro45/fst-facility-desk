@@ -18,6 +18,7 @@ return [
         'search_placeholder' => 'Cari kode ruang, nama ruangan, atau gedung...',
         'all_buildings' => 'Semua Gedung',
         'only_active' => 'Hanya laporan aktif',
+        'reset' => 'Atur ulang filter',
     ],
 
     'directory' => [

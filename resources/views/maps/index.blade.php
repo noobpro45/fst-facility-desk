@@ -132,7 +132,12 @@
                 <div class="max-h-[540px] overflow-y-auto divide-y divide-[#E2E8F0]">
                     <template x-if="filteredLocations.length === 0">
                         <div class="p-8 text-center text-xs text-slate-500">
-                            {{ __('maps.directory.empty') }}
+                            <x-icon name="search" class="w-5 h-5 text-slate-400 mx-auto mb-2" />
+                            <p>{{ __('maps.directory.empty') }}</p>
+                            <button type="button" @click="search = ''; selectedBuilding = ''; onlyActive = false" class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-[#047857] hover:text-[#047857]">
+                                <x-icon name="rotate-ccw" class="w-3.5 h-3.5" />
+                                {{ __('maps.filters.reset') }}
+                            </button>
                         </div>
                     </template>
 

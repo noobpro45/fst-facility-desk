@@ -18,6 +18,7 @@ return [
         'search_placeholder' => 'Search room code, room name, or building...',
         'all_buildings' => 'All Buildings',
         'only_active' => 'Active issues only',
+        'reset' => 'Reset filters',
     ],
 
     'directory' => [
