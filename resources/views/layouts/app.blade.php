@@ -75,6 +75,70 @@
                                     <span>{{ __('ui.nav_dashboard') }}</span>
                                 </a>
                             </li>
+
+                            @if ($authUser->hasRole('admin', 'petugas'))
+                                <li>
+                                    @php $isReportsList = request()->routeIs('reports.index', 'reports.show') && request('scope') !== 'mine'; @endphp
+                                    <a
+                                        href="{{ route('reports.index') }}"
+                                        class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isReportsList ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        @if ($isReportsList)
+                                            <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                        @endif
+                                        <x-icon name="clipboard-list" class="w-4 h-4 shrink-0" />
+                                        <span>{{ __('ui.nav_reports') }}</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if ($authUser->isPetugas())
+                                <li>
+                                    @php $isMyTasks = request()->routeIs('reports.index') && request('scope') === 'mine'; @endphp
+                                    <a
+                                        href="{{ route('reports.index', ['scope' => 'mine']) }}"
+                                        class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isMyTasks ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        @if ($isMyTasks)
+                                            <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                        @endif
+                                        <x-icon name="user-check" class="w-4 h-4 shrink-0" />
+                                        <span>{{ __('ui.nav_my_tasks') }}</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if ($authUser->isPelapor())
+                                <li>
+                                    @php $isHistory = request()->routeIs('reports.history', 'reports.index', 'reports.show', 'reports.edit'); @endphp
+                                    <a
+                                        href="{{ route('reports.history') }}"
+                                        class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isHistory ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        @if ($isHistory)
+                                            <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                        @endif
+                                        <x-icon name="history" class="w-4 h-4 shrink-0" />
+                                        <span>{{ __('ui.nav_report_history') }}</span>
+                                    </a>
+                                </li>
+                            @endif
+
+                            @if ($authUser->hasRole('admin', 'pelapor'))
+                                <li>
+                                    @php $isCreateReport = request()->routeIs('reports.create'); @endphp
+                                    <a
+                                        href="{{ route('reports.create') }}"
+                                        class="relative flex items-center gap-2.5 px-3 py-2 rounded-md text-sm transition-colors {{ $isCreateReport ? 'bg-[#ECFDF5] text-[#047857] font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
+                                    >
+                                        @if ($isCreateReport)
+                                            <span class="absolute left-0 inset-y-1.5 w-0.5 bg-[#047857] rounded-r" aria-hidden="true"></span>
+                                        @endif
+                                        <x-icon name="plus" class="w-4 h-4 shrink-0" />
+                                        <span>{{ __('ui.nav_create_report') }}</span>
+                                    </a>
+                                </li>
+                            @endif
                         </ul>
                     </div>
 

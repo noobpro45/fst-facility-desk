@@ -8,6 +8,8 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportStatusController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -36,6 +38,12 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    Route::get('/reports/history', [ReportController::class, 'history'])->name('reports.history');
+    Route::resource('reports', ReportController::class);
+    Route::patch('/reports/{report}/assign', [ReportStatusController::class, 'assign'])->name('reports.assign');
+    Route::patch('/reports/{report}/claim', [ReportStatusController::class, 'claim'])->name('reports.claim');
+    Route::patch('/reports/{report}/status', [ReportStatusController::class, 'update'])->name('reports.status.update');
 
     Route::middleware('role:admin,petugas')->prefix('operations')->name('operations.')->group(function () {
         Route::get('/desk', [DashboardController::class, 'operationsDesk'])->name('desk');

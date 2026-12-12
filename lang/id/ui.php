@@ -9,6 +9,10 @@ return [
     'nav_group_account' => 'Akun & Preferensi',
 
     'nav_dashboard' => 'Ringkasan Layanan',
+    'nav_reports' => 'Daftar Laporan',
+    'nav_my_tasks' => 'Tugas Saya',
+    'nav_report_history' => 'Riwayat Pengaduan',
+    'nav_create_report' => 'Buat Laporan',
     'nav_operations_desk' => 'Meja Operasional',
     'nav_admin_overview' => 'Direktori & Sistem',
     'nav_master_categories' => 'Master Kategori',

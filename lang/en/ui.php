@@ -9,6 +9,10 @@ return [
     'nav_group_account' => 'Account & Preferences',
 
     'nav_dashboard' => 'Service Overview',
+    'nav_reports' => 'Reports',
+    'nav_my_tasks' => 'My Tasks',
+    'nav_report_history' => 'Report History',
+    'nav_create_report' => 'New Report',
     'nav_operations_desk' => 'Operations Desk',
     'nav_admin_overview' => 'Directory & System',
     'nav_master_categories' => 'Categories',

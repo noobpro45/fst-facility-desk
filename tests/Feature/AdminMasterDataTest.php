@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Enums\UserRole;
 use App\Models\Category;
 use App\Models\Location;
+use App\Models\Report;
 use App\Models\User;
 use Database\Seeders\CategorySeeder;
 use Database\Seeders\LocationSeeder;
@@ -118,12 +119,7 @@ class AdminMasterDataTest extends TestCase
         ]);
 
         // Simulate an existing report referencing this category
-        Schema::create('reports', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('category_id')->nullable();
-            $table->unsignedBigInteger('location_id')->nullable();
-        });
-        DB::table('reports')->insert(['category_id' => $category->id]);
+        Report::factory()->create(['category_id' => $category->id]);
 
         $this->actingAs($admin)
             ->delete(route('admin.categories.destroy', $category))
@@ -133,7 +129,7 @@ class AdminMasterDataTest extends TestCase
         $this->assertDatabaseHas('categories', ['id' => $category->id]);
 
         // Once unreferenced, deletion succeeds
-        DB::table('reports')->delete();
+        Report::query()->delete();
 
         $this->actingAs($admin)
             ->delete(route('admin.categories.destroy', $category))
@@ -188,12 +184,7 @@ class AdminMasterDataTest extends TestCase
         ]);
 
         // Simulate an existing report referencing this location
-        Schema::create('reports', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('category_id')->nullable();
-            $table->unsignedBigInteger('location_id')->nullable();
-        });
-        DB::table('reports')->insert(['location_id' => $location->id]);
+        Report::factory()->create(['location_id' => $location->id]);
 
         $this->actingAs($admin)
             ->delete(route('admin.locations.destroy', $location))
@@ -202,7 +193,7 @@ class AdminMasterDataTest extends TestCase
 
         $this->assertDatabaseHas('locations', ['id' => $location->id]);
 
-        DB::table('reports')->delete();
+        Report::query()->delete();
 
         $this->actingAs($admin)
             ->delete(route('admin.locations.destroy', $location))

@@ -7,6 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -69,6 +70,16 @@ class User extends Authenticatable
     public function isPelapor(): bool
     {
         return $this->hasRole(UserRole::Pelapor);
+    }
+
+    public function submittedReports(): HasMany
+    {
+        return $this->hasMany(Report::class, 'user_id');
+    }
+
+    public function assignedReports(): HasMany
+    {
+        return $this->hasMany(Report::class, 'assigned_to');
     }
 
     public function initials(): string
