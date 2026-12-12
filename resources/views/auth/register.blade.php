@@ -54,8 +54,8 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label for="identity_number" class="block text-sm font-medium text-slate-700 mb-1.5">
-                        {{ __('auth.identity_label') }}
+                    <label for="identity_number" class="block text-sm font-medium text-slate-700 mb-1.5 sm:min-h-[2.5rem] sm:flex sm:items-end sm:flex-wrap sm:gap-x-1">
+                        <span>{{ __('auth.identity_label') }}</span>
                         <span class="text-xs font-normal text-slate-400">({{ __('ui.optional') }})</span>
                     </label>
                     <input
@@ -72,8 +72,8 @@
                 </div>
 
                 <div>
-                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5">
-                        {{ __('auth.phone_label') }}
+                    <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5 sm:min-h-[2.5rem] sm:flex sm:items-end sm:flex-wrap sm:gap-x-1">
+                        <span>{{ __('auth.phone_label') }}</span>
                         <span class="text-xs font-normal text-slate-400">({{ __('ui.optional') }})</span>
                     </label>
                     <input

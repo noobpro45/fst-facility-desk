@@ -54,11 +54,11 @@
                         {{ __('dashboard.scope_description.'.$scope) }}
                     </p>
 
-                    <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                    <div class="mt-5 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
                         @if ($user->hasRole('admin', 'pelapor'))
                             <a
                                 href="{{ route('reports.create') }}"
-                                class="inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-3.5 py-2 text-xs font-semibold text-white transition-colors"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-white transition-colors"
                             >
                                 <x-icon name="plus" class="w-3.5 h-3.5" />
                                 <span>{{ __('dashboard.actions.create_report') }}</span>
@@ -68,7 +68,7 @@
                         @if ($user->isPetugas())
                             <a
                                 href="{{ route('reports.index', ['scope' => 'mine']) }}"
-                                class="inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-3.5 py-2 text-xs font-semibold text-white transition-colors"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-white transition-colors"
                             >
                                 <x-icon name="user-check" class="w-3.5 h-3.5" />
                                 <span>{{ __('dashboard.actions.view_my_tasks') }}</span>
@@ -78,7 +78,7 @@
                         @if ($user->hasRole('admin', 'petugas'))
                             <a
                                 href="{{ route('reports.index') }}"
-                                class="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-slate-700 transition-colors"
                             >
                                 <x-icon name="clipboard-list" class="w-3.5 h-3.5 text-[#047857]" />
                                 <span>{{ __('dashboard.actions.view_all_reports') }}</span>
@@ -86,7 +86,7 @@
                         @else
                             <a
                                 href="{{ route('reports.history') }}"
-                                class="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-slate-700 transition-colors"
                             >
                                 <x-icon name="history" class="w-3.5 h-3.5 text-[#047857]" />
                                 <span>{{ __('dashboard.actions.view_my_history') }}</span>
@@ -95,7 +95,7 @@
 
                         <a
                             href="{{ route('maps.index') }}"
-                            class="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] px-3.5 py-2.5 sm:py-2 text-xs font-semibold text-slate-700 transition-colors"
                         >
                             <x-icon name="map" class="w-3.5 h-3.5 text-[#1E3A8A]" />
                             <span>{{ __('dashboard.actions.open_facility_map') }}</span>
@@ -238,7 +238,7 @@
         {{-- Bento Row 2 (Inverted Asymmetry: 5-col Status Chart + 7-col Category Chart) --}}
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {{-- 5-col Reports by Status (Chart.js Doughnut + Exact Breakdown List) --}}
-            <section class="lg:col-span-5 bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between">
+            <section class="lg:col-span-5 min-w-0 overflow-hidden bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between">
                 <div>
                     <div class="flex items-start justify-between gap-3">
                         <div>
@@ -278,7 +278,7 @@
             </section>
 
             {{-- 7-col Reports by Category (Chart.js Stacked Horizontal Bar) --}}
-            <section class="lg:col-span-7 bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between">
+            <section class="lg:col-span-7 min-w-0 overflow-hidden bg-white border border-[#E2E8F0] rounded-xl p-6 flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <h3 class="text-sm font-semibold text-slate-900">{{ __('dashboard.charts.category_title') }}</h3>
@@ -323,7 +323,31 @@
                         </p>
                     </div>
                 @else
-                    <div class="overflow-x-auto">
+                    {{-- Mobile Card List (< md) --}}
+                    <div class="md:hidden divide-y divide-[#E2E8F0]">
+                        @foreach ($recentReports as $report)
+                            <a href="{{ route('reports.show', $report) }}" class="block p-4 space-y-2 hover:bg-[#F8FAFC] transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-xs font-semibold text-[#047857]">
+                                        {{ $report->ticket_code }}
+                                    </span>
+                                    <x-status-badge :status="$report->status" />
+                                </div>
+                                <p class="text-sm font-medium text-slate-900 line-clamp-2">
+                                    {{ $report->title }}
+                                </p>
+                                <div class="flex items-center justify-between gap-2 pt-0.5">
+                                    <p class="text-xs text-slate-500 truncate">
+                                        {{ $report->category->localizedName() }} · <span class="font-mono">{{ $report->location->code }}</span>
+                                    </p>
+                                    <x-priority-badge :priority="$report->priority" />
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    {{-- Desktop Table (>= md) --}}
+                    <div class="hidden md:block overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-medium text-slate-500">

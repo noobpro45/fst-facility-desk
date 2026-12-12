@@ -52,8 +52,75 @@
                 </div>
             </form>
 
-            {{-- Table --}}
-            <div class="overflow-x-auto">
+            {{-- Mobile & Tablet Card List (< lg) --}}
+            <div class="lg:hidden divide-y divide-[#E2E8F0]">
+                @forelse ($categories as $category)
+                    <div class="p-4 space-y-3 hover:bg-[#F8FAFC] transition-colors">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-9 h-9 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] text-slate-700 flex items-center justify-center shrink-0">
+                                    <x-icon :name="$category->icon ?: 'tag'" class="w-4 h-4" />
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="font-semibold text-slate-900 text-sm truncate">{{ $category->name_id }}</p>
+                                    <p class="text-xs text-slate-500 truncate">{{ $category->name_en }}</p>
+                                </div>
+                            </div>
+                            @if ($category->is_active)
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                                    {{ __('ui.active_badge') }}
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 shrink-0">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                                    {{ __('ui.inactive_badge') }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="font-mono text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded">{{ $category->slug }}</span>
+                        </div>
+
+                        @if ($category->description)
+                            <p class="text-xs text-slate-600 line-clamp-2">{{ $category->description }}</p>
+                        @endif
+
+                        <div class="pt-2 border-t border-[#E2E8F0] flex items-center justify-end gap-2">
+                            <a
+                                href="{{ route('admin.categories.edit', $category) }}"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                            >
+                                <x-icon name="pencil" class="w-3.5 h-3.5" />
+                                <span>{{ __('master.common.edit') }}</span>
+                            </a>
+                            <form
+                                method="POST"
+                                action="{{ route('admin.categories.destroy', $category) }}"
+                                onsubmit="return confirm('{{ __('master.categories.delete_confirm') }}')"
+                            >
+                                @csrf
+                                @method('DELETE')
+                                <button
+                                    type="submit"
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors"
+                                >
+                                    <x-icon name="trash-2" class="w-3.5 h-3.5" />
+                                    <span>{{ __('master.common.delete') }}</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @empty
+                    <div class="px-6 py-10 text-center text-sm text-slate-500">
+                        {{ __('master.categories.empty') }}
+                    </div>
+                @endforelse
+            </div>
+
+            {{-- Table (>= lg) --}}
+            <div class="hidden lg:block overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-[#F8FAFC] border-b border-[#E2E8F0] text-xs font-medium text-slate-500">

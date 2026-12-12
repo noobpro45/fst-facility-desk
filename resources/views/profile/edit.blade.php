@@ -133,10 +133,10 @@
                         </div>
                     </div>
 
-                    <div class="pt-2 flex justify-end">
+                    <div class="pt-2 flex justify-stretch sm:justify-end">
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-4 py-2 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-4 py-2.5 sm:py-2 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
                         >
                             <x-icon name="check-circle-2" class="w-4 h-4" />
                             <span>{{ __('profile.save_profile') }}</span>
@@ -210,10 +210,10 @@
                         </div>
                     </div>
 
-                    <div class="pt-2 flex justify-end">
+                    <div class="pt-2 flex justify-stretch sm:justify-end">
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-4 py-2 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#047857] hover:bg-[#065F46] px-4 py-2.5 sm:py-2 text-sm font-semibold text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#047857] focus-visible:ring-offset-2"
                         >
                             <x-icon name="key-round" class="w-4 h-4" />
                             <span>{{ __('profile.save_password') }}</span>

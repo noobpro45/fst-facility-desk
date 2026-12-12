@@ -165,7 +165,7 @@
             </div>
         </div>
 
-        <div class="pt-2 border-t border-[#E2E8F0] flex items-center justify-between gap-4">
+        <div class="pt-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <label class="inline-flex items-center gap-2.5 {{ $isSelf ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer' }}">
                 <input
                     type="checkbox"
@@ -178,7 +178,7 @@
                 <span class="text-sm text-slate-700">{{ __('master.users.field_is_active') }}</span>
             </label>
 
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center justify-end gap-2.5">
                 <a
                     href="{{ route('admin.users.index') }}"
                     class="px-4 py-2 text-sm font-medium rounded-lg border border-[#E2E8F0] text-slate-700 hover:bg-slate-50 transition-colors"
