@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Storage;
 
 class Report extends Model
@@ -96,6 +98,16 @@ class Report extends Model
     public function location(): BelongsTo
     {
         return $this->belongsTo(Location::class);
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ReportComment::class)->orderBy('created_at')->orderBy('id');
+    }
+
+    public function rating(): HasOne
+    {
+        return $this->hasOne(ReportRating::class);
     }
 
     public function photoUrl(): string

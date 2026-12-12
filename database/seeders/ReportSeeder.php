@@ -7,6 +7,8 @@ use App\Enums\ReportStatus;
 use App\Models\Category;
 use App\Models\Location;
 use App\Models\Report;
+use App\Models\ReportComment;
+use App\Models\ReportRating;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -176,6 +178,45 @@ class ReportSeeder extends Seeder
             Report::updateOrCreate(
                 ['ticket_code' => $sample['ticket_code']],
                 $sample
+            );
+        }
+
+        $resolvedReport = Report::where('ticket_code', 'FST-2026-0001')->first();
+        if ($resolvedReport && $resolvedReport->comments()->doesntExist()) {
+            ReportComment::create([
+                'report_id' => $resolvedReport->id,
+                'user_id' => $petugas1->id,
+                'body' => "Status laporan diperbarui menjadi Diproses.\nSedang dilakukan pengecekan kabel HDMI dan port proyektor di ruang B-204.",
+                'is_status_update' => true,
+                'created_at' => now()->subDays(5),
+                'updated_at' => now()->subDays(5),
+            ]);
+
+            ReportComment::create([
+                'report_id' => $resolvedReport->id,
+                'user_id' => $mahasiswa->id,
+                'body' => 'Terima kasih Pak, jadwal kuliah berikutnya di ruang B-204 mulai pukul 13.00 WIB.',
+                'is_status_update' => false,
+                'created_at' => now()->subDays(5)->addHour(),
+                'updated_at' => now()->subDays(5)->addHour(),
+            ]);
+
+            ReportComment::create([
+                'report_id' => $resolvedReport->id,
+                'user_id' => $petugas1->id,
+                'body' => "Status laporan diperbarui menjadi Selesai.\nKabel HDMI dinding dan port konektor telah diganti baru.",
+                'is_status_update' => true,
+                'created_at' => now()->subDays(4),
+                'updated_at' => now()->subDays(4),
+            ]);
+
+            ReportRating::updateOrCreate(
+                ['report_id' => $resolvedReport->id],
+                [
+                    'user_id' => $mahasiswa->id,
+                    'rating' => 5,
+                    'feedback' => 'Penanganan sangat cepat, proyektor kembali jernih sebelum kelas siang dimulai.',
+                ]
             );
         }
     }

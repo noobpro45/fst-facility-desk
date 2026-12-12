@@ -30,4 +30,18 @@ return [
     'optional' => 'Optional',
     'open_menu' => 'Open navigation',
     'close_menu' => 'Close navigation',
+
+    'notifications' => [
+        'title' => 'Notifications',
+        'mark_read' => 'Mark as read',
+        'mark_all_read' => 'Mark all read',
+        'marked_all_read' => 'All notifications marked as read.',
+        'empty_title' => 'No notifications yet',
+        'empty_hint' => 'Report updates and new comments will appear here.',
+        'types' => [
+            'report_created' => ':actor submitted a new report :code.',
+            'status_updated' => 'Report :code status changed to :status.',
+            'report_commented' => ':actor commented on report :code.',
+        ],
+    ],
 ];

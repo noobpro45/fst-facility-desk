@@ -6,6 +6,8 @@ use App\Enums\ReportStatus;
 use App\Http\Requests\AssignReportRequest;
 use App\Http\Requests\UpdateReportStatusRequest;
 use App\Models\Report;
+use App\Models\ReportComment;
+use App\Notifications\ReportStatusUpdatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -76,6 +78,28 @@ class ReportStatusController extends Controller
         }
 
         $report->update($data);
+
+        $statusLogBody = __('reports.comments.status_changed_log', [
+            'status' => $nextStatus->label(),
+        ]);
+
+        if ($request->filled('status_note')) {
+            $statusLogBody .= "\n".$request->string('status_note')->toString();
+        }
+
+        ReportComment::create([
+            'report_id' => $report->id,
+            'user_id' => $request->user()->id,
+            'body' => $statusLogBody,
+            'is_status_update' => true,
+        ]);
+
+        $report->loadMissing('reporter');
+        if ($report->reporter && $report->reporter->id !== $request->user()->id) {
+            $report->reporter->notify(
+                new ReportStatusUpdatedNotification($report, $nextStatus, $request->user())
+            );
+        }
 
         return redirect()
             ->route('reports.show', $report)

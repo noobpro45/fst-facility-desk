@@ -11,8 +11,10 @@ use App\Models\Category;
 use App\Models\Location;
 use App\Models\Report;
 use App\Models\User;
+use App\Notifications\ReportCreatedNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -112,6 +114,16 @@ class ReportController extends Controller
             'status' => ReportStatus::Pending,
         ]);
 
+        $recipients = User::query()
+            ->whereIn('role', [UserRole::Admin->value, UserRole::Petugas->value])
+            ->where('is_active', true)
+            ->where('id', '!=', $request->user()->id)
+            ->get();
+
+        if ($recipients->isNotEmpty()) {
+            Notification::send($recipients, new ReportCreatedNotification($report, $request->user()));
+        }
+
         return redirect()
             ->route('reports.show', $report)
             ->with('status', __('reports.messages.created', ['code' => $report->ticket_code]));
@@ -121,7 +133,7 @@ class ReportController extends Controller
     {
         $this->authorize('view', $report);
 
-        $report->load(['reporter', 'assignee', 'category', 'location']);
+        $report->load(['reporter', 'assignee', 'category', 'location', 'comments.author', 'rating.rater']);
 
         $officers = User::query()
             ->where('role', UserRole::Petugas->value)

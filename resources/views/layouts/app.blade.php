@@ -294,6 +294,7 @@
                 </div>
 
                 <div class="flex items-center gap-3 shrink-0">
+                    <x-notification-dropdown />
                     <x-language-switcher />
                 </div>
             </header>

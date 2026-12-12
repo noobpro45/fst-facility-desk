@@ -7,8 +7,11 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportCommentController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportRatingController;
 use App\Http\Controllers\ReportStatusController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +47,13 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::patch('/reports/{report}/assign', [ReportStatusController::class, 'assign'])->name('reports.assign');
     Route::patch('/reports/{report}/claim', [ReportStatusController::class, 'claim'])->name('reports.claim');
     Route::patch('/reports/{report}/status', [ReportStatusController::class, 'update'])->name('reports.status.update');
+
+    Route::post('/reports/{report}/comments', [ReportCommentController::class, 'store'])->name('reports.comments.store');
+    Route::delete('/reports/{report}/comments/{comment}', [ReportCommentController::class, 'destroy'])->name('reports.comments.destroy');
+    Route::post('/reports/{report}/rating', [ReportRatingController::class, 'store'])->name('reports.ratings.store');
+
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
 
     Route::middleware('role:admin,petugas')->prefix('operations')->name('operations.')->group(function () {
         Route::get('/desk', [DashboardController::class, 'operationsDesk'])->name('desk');

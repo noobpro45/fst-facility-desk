@@ -30,4 +30,18 @@ return [
     'optional' => 'Opsional',
     'open_menu' => 'Buka navigasi',
     'close_menu' => 'Tutup navigasi',
+
+    'notifications' => [
+        'title' => 'Notifikasi',
+        'mark_read' => 'Tandai dibaca',
+        'mark_all_read' => 'Tandai semua dibaca',
+        'marked_all_read' => 'Seluruh notifikasi ditandai sudah dibaca.',
+        'empty_title' => 'Belum ada notifikasi',
+        'empty_hint' => 'Pembaruan laporan dan komentar baru akan muncul di sini.',
+        'types' => [
+            'report_created' => ':actor mengirimkan laporan baru :code.',
+            'status_updated' => 'Status laporan :code berubah menjadi :status.',
+            'report_commented' => ':actor mengomentari laporan :code.',
+        ],
+    ],
 ];

@@ -125,6 +125,32 @@ return [
         'assigned' => 'Officer has been assigned to this report.',
         'claimed' => 'You have claimed this report.',
         'status_updated' => 'Report status updated to :status.',
+        'comment_added' => 'Comment posted.',
+        'comment_deleted' => 'Comment deleted.',
+        'rating_submitted' => 'Thank you, your service rating has been saved.',
+    ],
+
+    'comments' => [
+        'title' => 'Discussion & Handling Log',
+        'add_label' => 'Add Comment',
+        'placeholder' => 'Write a question, clarification, or handling update here...',
+        'submit' => 'Post Comment',
+        'empty' => 'No comments or discussion entries on this report yet.',
+        'delete_confirm' => 'Delete this comment?',
+        'status_changed_log' => 'Report status updated to :status.',
+    ],
+
+    'rating' => [
+        'form_title' => 'Rate Handling Quality',
+        'form_hint' => 'This report is resolved. Share your satisfaction score and optional feedback.',
+        'score_label' => 'Satisfaction Score (1–5)',
+        'star_label' => 'Rate :count stars',
+        'feedback_label' => 'Short Review (Optional)',
+        'feedback_placeholder' => 'Share your feedback on response speed and repair quality...',
+        'submit' => 'Submit Rating',
+        'summary_title' => 'Handling Rating',
+        'score_aria' => 'Rating score :score out of 5',
+        'no_feedback' => 'No written feedback provided.',
     ],
 
     'validation' => [

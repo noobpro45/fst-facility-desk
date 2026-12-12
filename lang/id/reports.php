@@ -125,6 +125,32 @@ return [
         'assigned' => 'Petugas berhasil ditugaskan ke laporan ini.',
         'claimed' => 'Anda berhasil mengambil tugas penanganan laporan ini.',
         'status_updated' => 'Status laporan diperbarui menjadi :status.',
+        'comment_added' => 'Komentar berhasil dikirim.',
+        'comment_deleted' => 'Komentar berhasil dihapus.',
+        'rating_submitted' => 'Terima kasih, penilaian penanganan Anda telah disimpan.',
+    ],
+
+    'comments' => [
+        'title' => 'Diskusi & Log Penanganan',
+        'add_label' => 'Tambah Komentar',
+        'placeholder' => 'Tulis pertanyaan, klarifikasi, atau pembaruan penanganan di sini...',
+        'submit' => 'Kirim Komentar',
+        'empty' => 'Belum ada komentar atau log diskusi pada laporan ini.',
+        'delete_confirm' => 'Hapus komentar ini?',
+        'status_changed_log' => 'Status laporan diperbarui menjadi :status.',
+    ],
+
+    'rating' => [
+        'form_title' => 'Nilai Kualitas Penanganan',
+        'form_hint' => 'Laporan telah selesai ditangani. Berikan skor kepuasan dan ulasan singkat Anda.',
+        'score_label' => 'Skor Kepuasan (1–5)',
+        'star_label' => 'Beri :count bintang',
+        'feedback_label' => 'Ulasan Singkat (Opsional)',
+        'feedback_placeholder' => 'Tuliskan kesan Anda terhadap kecepatan dan hasil perbaikan...',
+        'submit' => 'Kirim Penilaian',
+        'summary_title' => 'Penilaian Penanganan',
+        'score_aria' => 'Skor penilaian :score dari 5',
+        'no_feedback' => 'Tidak ada ulasan tertulis.',
     ],
 
     'validation' => [

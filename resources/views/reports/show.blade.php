@@ -127,6 +127,9 @@
                         @endif
                     </div>
                 @endif
+
+                {{-- Discussion & Status Log Thread --}}
+                @include('reports.partials.comments', ['report' => $report])
             </div>
 
             {{-- Right 1/3: Metadata Rail & Role Action Panels --}}
@@ -370,6 +373,9 @@
                         {{ __('reports.detail.final_state_notice') }}
                     </div>
                 @endcan
+
+                {{-- Service Quality Rating Form / Summary --}}
+                @include('reports.partials.rating-form', ['report' => $report])
             </div>
         </div>
 

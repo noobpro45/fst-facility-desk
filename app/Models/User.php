@@ -82,6 +82,16 @@ class User extends Authenticatable
         return $this->hasMany(Report::class, 'assigned_to');
     }
 
+    public function comments(): HasMany
+    {
+        return $this->hasMany(ReportComment::class);
+    }
+
+    public function ratings(): HasMany
+    {
+        return $this->hasMany(ReportRating::class);
+    }
+
     public function initials(): string
     {
         $parts = preg_split('/\s+/', trim($this->name)) ?: [];
