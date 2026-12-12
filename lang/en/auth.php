@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'failed' => 'These credentials do not match our account records.',
+    'password' => 'The provided password is incorrect.',
+    'throttle' => 'Too many sign-in attempts. Please try again in :seconds seconds.',
+    'account_inactive' => 'Your account is currently deactivated. Contact the FST Facility Administrator.',
+    'forbidden_role' => 'You do not have permission to access that workspace.',
+    'registered_welcome' => 'Reporter account created. Welcome to the FST Facility Service Desk.',
+
+    'login_title' => 'Sign in to Facility Service Desk',
+    'login_subtitle' => 'Use your Faculty of Science and Technology account to continue.',
+    'register_title' => 'Create Campus Reporter Account',
+    'register_subtitle' => 'For FST students, lecturers, and academic staff reporting facility issues.',
+
+    'email_label' => 'Institutional email address',
+    'email_placeholder' => 'name@fst.ac.id',
+    'password_label' => 'Password',
+    'password_placeholder' => 'At least 8 characters',
+    'password_confirm_label' => 'Confirm password',
+    'password_confirm_placeholder' => 'Re-enter your password',
+    'name_label' => 'Full name (with academic title if applicable)',
+    'name_placeholder' => 'Example: Nadia Putri Maharani',
+    'identity_label' => 'Student / Staff ID (NIM / NIP / NIDN)',
+    'identity_placeholder' => 'Example: 24060123130042',
+    'phone_label' => 'Phone / WhatsApp number',
+    'phone_placeholder' => 'Example: 0812xxxxxxxx',
+    'unit_label' => 'Department or study program',
+    'unit_placeholder' => 'Example: B.Sc. Informatics',
+    'remember_me' => 'Keep me signed in on this device',
+
+    'login_button' => 'Sign in to workspace',
+    'register_button' => 'Create reporter account',
+    'no_account_prompt' => 'Need a reporter account?',
+    'register_link' => 'Register new account',
+    'have_account_prompt' => 'Already registered?',
+    'login_link' => 'Sign in instead',
+    'auto_pelapor_notice' => 'Self-registration automatically assigns the Campus Reporter role. Officer and Administrator accounts are provisioned by General Affairs.',
+
+    'brand_faculty' => 'Faculty of Science and Technology',
+    'brand_system' => 'Campus Service & Facility Maintenance Desk',
+    'brand_summary' => 'Unified reporting workspace for classrooms, laboratories, network infrastructure, and building utilities with transparent status tracking.',
+    'flow_step_1_title' => 'Submit report with photo evidence',
+    'flow_step_1_desc' => 'Select the exact building, floor, and room so technicians can locate the fault immediately.',
+    'flow_step_2_title' => 'Assigned & tracked maintenance',
+    'flow_step_2_desc' => 'Facility officers verify priority and update progress from Pending through Resolved.',
+    'flow_step_3_title' => 'Review & rate completed work',
+    'flow_step_3_desc' => 'Communicate directly on the ticket thread and rate service quality once resolved.',
+
+    'demo_panel_title' => 'Quick demo account access',
+    'demo_panel_hint' => 'Select any row to fill in the email and default password (password).',
+    'demo_fill_action' => 'Use',
+];

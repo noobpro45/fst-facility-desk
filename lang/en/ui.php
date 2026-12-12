@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'app_name' => 'FST Facility Desk',
+    'faculty_short' => 'Faculty of Science & Tech',
+    'nav_group_workspace' => 'Workspace',
+    'nav_group_operations' => 'Operations & Oversight',
+    'nav_group_account' => 'Account & Preferences',
+
+    'nav_dashboard' => 'Service Overview',
+    'nav_operations_desk' => 'Operations Desk',
+    'nav_admin_overview' => 'Directory & System',
+    'nav_profile' => 'Profile & Security',
+    'logout' => 'Sign out',
+
+    'language_label' => 'Language',
+    'lang_id' => 'Indonesia',
+    'lang_en' => 'English',
+    'locale_switched' => 'Interface language updated.',
+    'active_badge' => 'Active',
+    'inactive_badge' => 'Inactive',
+    'optional' => 'Optional',
+    'open_menu' => 'Open navigation',
+    'close_menu' => 'Close navigation',
+];

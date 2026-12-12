@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'failed' => 'Email atau kata sandi tidak sesuai dengan data akun kami.',
+    'password' => 'Kata sandi yang dimasukkan salah.',
+    'throttle' => 'Terlalu banyak percobaan masuk. Coba kembali dalam :seconds detik.',
+    'account_inactive' => 'Akun Anda sedang dinonaktifkan. Hubungi Administrator Sarpras FST.',
+    'forbidden_role' => 'Anda tidak memiliki hak akses untuk membuka halaman tersebut.',
+    'registered_welcome' => 'Akun pelapor berhasil dibuat. Selamat datang di layanan fasilitas FST.',
+
+    'login_title' => 'Masuk ke Meja Layanan Fasilitas',
+    'login_subtitle' => 'Gunakan akun civitas atau petugas Fakultas Sains dan Teknologi untuk melanjutkan.',
+    'register_title' => 'Daftar Akun Pelapor Civitas',
+    'register_subtitle' => 'Khusus mahasiswa, dosen, dan tenaga kependidikan FST untuk pelaporan fasilitas.',
+
+    'email_label' => 'Alamat email institusi',
+    'email_placeholder' => 'nama@fst.ac.id',
+    'password_label' => 'Kata sandi',
+    'password_placeholder' => 'Minimal 8 karakter',
+    'password_confirm_label' => 'Konfirmasi kata sandi',
+    'password_confirm_placeholder' => 'Ulangi kata sandi baru',
+    'name_label' => 'Nama lengkap beserta gelar (opsional)',
+    'name_placeholder' => 'Contoh: Nadia Putri Maharani',
+    'identity_label' => 'NIM / NIP / NIDN',
+    'identity_placeholder' => 'Contoh: 24060123130042',
+    'phone_label' => 'Nomor telepon / WhatsApp',
+    'phone_placeholder' => 'Contoh: 0812xxxxxxxx',
+    'unit_label' => 'Program studi atau unit kerja',
+    'unit_placeholder' => 'Contoh: S1 Informatika',
+    'remember_me' => 'Tetap masuk di perangkat ini',
+
+    'login_button' => 'Masuk ke sistem',
+    'register_button' => 'Buat akun pelapor',
+    'no_account_prompt' => 'Belum memiliki akun pelapor?',
+    'register_link' => 'Daftar akun baru',
+    'have_account_prompt' => 'Sudah terdaftar di sistem?',
+    'login_link' => 'Masuk ke akun',
+    'auto_pelapor_notice' => 'Pendaftaran mandiri otomatis tercatat sebagai Pelapor Civitas. Akun Petugas dan Admin dikelola oleh Subbagian Umum & Sarpras.',
+
+    'brand_faculty' => 'Fakultas Sains dan Teknologi',
+    'brand_system' => 'Layanan Pemeliharaan & Pengaduan Fasilitas Kampus',
+    'brand_summary' => 'Sistem terpadu pelaporan kerusakan ruang kuliah, laboratorium, jaringan, dan utilitas gedung dengan pelacakan status transparan.',
+    'flow_step_1_title' => 'Kirim laporan beserta bukti foto',
+    'flow_step_1_desc' => 'Pilih lokasi gedung, lantai, dan ruangan secara presisi agar teknisi langsung menuju titik masalah.',
+    'flow_step_2_title' => 'Penugasan & perbaikan terukur',
+    'flow_step_2_desc' => 'Petugas sarpras memverifikasi prioritas dan memperbarui status dari Menunggu hingga Selesai.',
+    'flow_step_3_title' => 'Evaluasi hasil penanganan',
+    'flow_step_3_desc' => 'Berdiskusi langsung pada detail tiket dan berikan penilaian mutu setelah perbaikan tuntas.',
+
+    'demo_panel_title' => 'Akses cepat akun demonstrasi',
+    'demo_panel_hint' => 'Klik salah satu baris untuk mengisi email dan kata sandi standar (password).',
+    'demo_fill_action' => 'Gunakan',
+];
